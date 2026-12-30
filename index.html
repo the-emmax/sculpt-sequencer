@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sculpt Sequencer</title>
+<meta name="description" content="Plan, teach and journal yoga sculpt classes.">
+<meta name="theme-color" content="#121819">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sculpt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFEA;--surface:#FFFFFF;--ink:#1C2426;--muted:#5C686A;--line:#D3D8D0;
+  --pose:#0D6962;--ex:#F2B01E;--swap:#6A3FA6;--swap-bg:#EFE7FA;--danger:#B3261E;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121819;--surface:#1B2325;--ink:#E6ECEA;--muted:#98A5A6;--line:#2D383A;
+  --pose:#55C4BA;--ex:#F2B01E;--swap:#C2A6EE;--swap-bg:#2A2238;--danger:#FF8A80}}
+:root[data-theme="dark"]{--bg:#121819;--surface:#1B2325;--ink:#E6ECEA;--muted:#98A5A6;--line:#2D383A;
+  --pose:#55C4BA;--ex:#F2B01E;--swap:#C2A6EE;--swap-bg:#2A2238;--danger:#FF8A80}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+#app{max-width:640px;margin:0 auto;padding:6px 16px 110px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--pose);outline-offset:2px;border-radius:8px}
+h1{font:700 32px/1.08 var(--display);letter-spacing:-.02em;margin:10px 0 16px}
+.meta{color:var(--muted);font-size:13.5px}
+.small{font-size:13px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0}
+.back{font-weight:650;padding:6px 2px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.seg button{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:650;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg.sm button{padding:3px 10px;font-size:12.5px}
+.titlein{display:block;font:700 26px/1.15 var(--display);letter-spacing:-.015em;width:100%;background:transparent;border:0;border-bottom:1.5px dashed var(--line);color:var(--ink);padding:4px 0;margin:10px 0 16px}
+
+/* blocks */
+.block{margin:0 0 26px}
+.bhead{display:flex;align-items:center;gap:10px;min-height:36px}
+.bnum{font:650 13px var(--body);color:var(--muted);width:22px;flex:none;text-align:center}
+.bhead h2{font:650 20px/1.2 var(--display);margin:0;flex:1}
+.bctl{display:flex;gap:6px}
+.intent{color:var(--muted);font-size:13.5px;margin:0 0 6px 32px}
+.iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:inline-grid;place-items:center;font-size:15px;flex:none}
+.iconbtn[disabled],.btn[disabled]{opacity:.3;cursor:default}
+
+/* the rail: the class's spine */
+.rail{list-style:none;margin:0;padding:0;position:relative}
+.rail::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:2px;background:var(--line);border-radius:1px}
+.step{position:relative}
+.sbody,.srow{display:block;width:100%;position:relative;padding:5px 4px 5px 32px;min-height:32px}
+.srow{border-radius:10px}
+.srow:active{background:var(--surface)}
+.dot{position:absolute;left:4px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2.5px solid var(--pose)}
+.ex .dot{background:var(--ex);border-color:var(--ex)}
+.build .dot{border-radius:3px;background:var(--ex);border-color:var(--ex)}
+.flow .dot{width:10px;height:10px;left:6px;top:12px;background:var(--pose)}
+.marker .dot{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;left:6px;top:12px;border-color:var(--ink);background:var(--ink)}
+.ln{display:block}
+.sname{font-weight:600}
+.ex .sname,.build .sname{font-weight:700}
+.pose .sname{font-weight:500}
+.chip{display:inline-block;font-size:12px;font-weight:650;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);margin:0 4px 0 2px;vertical-align:1px}
+.swap{color:var(--swap);font-weight:700}
+.swapnote{color:var(--swap);font-size:13px;font-weight:600}
+.flowtxt{color:var(--muted);font-size:13px}
+
+.gwrap{margin:6px 0 8px}
+.group{position:relative;margin-left:22px;border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 8px 0;background:var(--surface)}
+.ghead{display:flex;align-items:center;gap:8px;padding:0 0 4px 12px}
+.gtitle{font-weight:700;font-size:14px;flex:1}
+.group .rail::before{left:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;align-items:start}
+.pair>.s2{border-left:2px solid var(--swap);padding-left:8px}
+.colhead{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:2px 4px 4px 32px;font-size:12px;font-weight:700;color:var(--muted)}
+.colhead span+span{padding-left:10px;color:var(--swap)}
+.step.e>.srow{padding-right:46px}
+.handle{position:absolute;right:0;top:0;bottom:0;width:44px;min-height:40px;display:grid;place-items:center;color:var(--muted);font-size:20px;line-height:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:10px}
+.handle:active{cursor:grabbing;color:var(--ink)}
+.ghead .handle{position:static;width:36px;height:36px;min-height:0}
+li.dragging{opacity:.3}
+.dragghost{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-weight:650;font-size:14px;box-shadow:0 8px 24px rgb(0 0 0 / .28);max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dropline{position:fixed;height:3px;background:var(--ex);border-radius:2px;z-index:39;pointer-events:none;display:none}
+.rail[data-c]:empty{min-height:30px}
+body.draggingon{user-select:none;-webkit-user-select:none}
+.src{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--bg)}
+.src .srch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.src .srct{font-weight:700}
+.src p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.src .sw{color:var(--swap);font-weight:600}
+.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.twobtn .btn{text-align:center;padding:12px 10px}
+.newbox{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:10px 12px;margin:12px 0 6px}
+.newbox p{margin:0 0 8px}
+.newrow{display:flex;gap:8px;flex-wrap:wrap}
+.bslot{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--bg);overflow:hidden}
+.bslot>.bsh{display:flex;align-items:center;gap:10px;width:100%;padding:12px}
+.bsh .bst{flex:1;min-width:0}
+.bsh .bsn{display:block;font-weight:700}
+.bsh .bsc{display:block;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsh .bsc.on{color:var(--pose);font-weight:650}
+.bsh .chev{color:var(--muted);flex:none}
+.bopt{display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px 12px;border-top:1px solid var(--line)}
+.bopt .rad{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px}
+.bopt[aria-pressed="true"] .rad{border-color:var(--pose);background:radial-gradient(circle,var(--pose) 45%,transparent 50%)}
+.bopt[aria-pressed="true"] .rad.sq{background:var(--pose)}
+.bopt .rad.sq{border-radius:5px}
+.bopt .bo{flex:1;min-width:0}
+.bopt .bo .meta{display:block;margin-top:2px}
+.homeh .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.cflow.used{color:var(--pose);font-weight:600;margin-top:6px}
+.bankmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-8px 0 12px}
+.linkline{margin:0 0 8px 32px;font-size:13px;color:var(--swap);font-weight:600}
+.linkline .linkbtn{font-size:13px;padding:0}
+.bankmeta+.linkline{margin-left:0}
+.startbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.startbtn{background:var(--pose);color:var(--bg)}
+.inclass{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--surface);border:1.5px solid var(--pose);margin:0 0 14px;font-weight:650}
+.inclass .pulse{width:10px;height:10px;border-radius:50%;background:var(--pose);flex:none}
+.hist{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.hist button{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink)}
+.lastt{display:block;font-size:13px;color:var(--pose);font-weight:600;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font:700 26px/1.1 var(--display)}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.jfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+select{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;max-width:100%}
+.jentry{display:flex;gap:12px;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.jdate{flex:none;width:52px;text-align:center;line-height:1.1}
+.jdate b{display:block;font:700 22px var(--display)}
+.jdate span{font-size:12px;color:var(--muted);font-weight:650;text-transform:uppercase}
+.jbody{flex:1;min-width:0}
+.jbody .jn{display:block;font-weight:700}
+.jbody .jm{display:block;font-size:13px;color:var(--muted)}
+.jbody .jt{display:block;font-size:14px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rico{flex:none;width:28px;height:28px;display:grid;place-items:center}
+.rico svg{width:22px;height:22px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:650}
+.rate svg{width:28px;height:28px}
+.rate[aria-pressed="true"]{border-color:var(--pose);background:var(--surface)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--pose);color:var(--bg);vertical-align:2px;margin-left:6px}
+input[type=datetime-local],input[type=date],input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.cmpsec{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px;margin:0 0 10px}
+.cmpsec h3{font:650 17px var(--display);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.cmpsec .same{font:600 12px var(--body);color:var(--pose);border:1px solid var(--pose);border-radius:999px;padding:0 8px}
+.cmpsec .diffb{font:600 12px var(--body);color:var(--swap);border:1px solid var(--swap);border-radius:999px;padding:0 8px}
+.cmpcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmpcol{font-size:13.5px;line-height:1.5;min-width:0}
+.cmpcol .who{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmpcol .only{color:var(--swap);font-weight:700}
+.cmpcol .none{color:var(--muted);font-style:italic}
+.cmppick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.cmppick select{width:100%}
+.cmpsum{margin:0 0 14px;color:var(--muted);font-size:14px}
+.jwhen{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1.1fr) minmax(0,.75fr);gap:8px;margin:4px 0 0}
+.jwhen .jf{margin:0;min-width:0}
+.jwhen input,.jwhen select{display:block;width:100%;min-width:0;height:46px;margin:0;padding:0 10px;font:inherit;font-size:16px;line-height:46px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none;text-align:left}
+.jwhen select{padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 20px,calc(100% - 10px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+.jwhen input::-webkit-date-and-time-value{text-align:left;margin:0}
+.jwhen input::-webkit-datetime-edit{padding:0}
+.chip.emma{background:var(--swap-bg);color:var(--swap);border-color:transparent}
+.emmanote{margin:6px 0 4px;padding:8px 12px;border-radius:10px;background:var(--swap-bg);color:var(--swap);font-weight:600}
+.welcome{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 6px}
+.welcome h3{font:650 18px var(--display);margin:0 0 6px}
+.welcome ol{margin:6px 0 10px;padding-left:20px}
+.welcome li{margin:3px 0}
+.setrow{padding:14px 0;border-bottom:1px solid var(--line)}
+.setrow h4{font:650 16px var(--display);margin:0 0 4px}
+.setrow p{margin:0 0 10px}
+.fbkind{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.cgroup{margin:18px 0 4px;font:650 16px var(--display)}
+#undo{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:9px 10px 9px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:31;max-width:92vw;box-shadow:0 8px 24px rgb(0 0 0 / .25)}
+#undo.on{display:flex}
+#undo button{color:var(--ex);font-weight:700;padding:4px 8px}
+.swapline{font-size:13px;color:var(--swap);background:var(--swap-bg);border-radius:10px;padding:7px 10px;margin:6px 0 0 10px;line-height:1.5}
+.addbtn{display:inline-block;margin:2px 0 0 28px;font-weight:650;color:var(--pose);font-size:14.5px;padding:8px 4px}
+.group .addbtn{margin-left:24px}
+
+.addblocks{border-top:1px solid var(--line);padding-top:16px}
+.addblocks h2{font:650 16px var(--display);margin:0 0 10px}
+
+/* home */
+.homeh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 14px}
+.homeh h1{margin:0}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clist li{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 10px 12px 14px}
+.ccard{flex:1;min-width:0}
+.cname{display:block;font:650 18px/1.25 var(--display)}
+.cflow{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.empty{padding:28px 4px;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:650;font-size:15px}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid currentColor}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.full{display:block;width:100%;text-align:center;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;max-width:320px;padding:13px 0 12px;text-align:center;font-weight:650;color:var(--muted)}
+.nav button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--ex)}
+
+/* sheet */
+#scrim{position:fixed;inset:0;background:rgb(0 0 0 / .38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;max-height:88vh;max-height:88dvh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:6px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .24s ease;z-index:21;overscroll-behavior:contain}
+#sheet.on{transform:none}
+@media (prefers-reduced-motion:reduce){#sheet,#scrim{transition:none}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
+.sheeth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sheeth h3{font:650 21px/1.2 var(--display);margin:0}
+.field{display:block;margin:16px 0}
+.field>.lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:650}
+input[type=text],input[type=search],input[type=url],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.toggles{display:flex;flex-wrap:wrap;gap:6px}
+.tog{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:var(--bg)}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv .grow{flex:1;min-width:140px}
+.linkbtn{color:var(--pose);font-weight:650;font-size:14px;padding:4px 2px}
+.linkbtn.warn{color:var(--danger)}
+.tabs{display:flex;margin:12px 0 4px;overflow-x:auto}
+.plist h4{font:650 13px var(--body);color:var(--muted);margin:16px 0 4px}
+.pitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 4px;border-bottom:1px solid var(--line)}
+.pitem .k{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--pose);flex:none}
+.pitem .k.e{background:var(--ex);border-color:var(--ex)}
+.pitem .k.s{border-radius:2px;border-color:var(--ink);background:var(--ink);transform:rotate(45deg);width:10px;height:10px}
+.added{color:var(--pose);font-size:13.5px;font-weight:600;min-height:1.4em;margin:8px 0 0}
+.llist{list-style:none;margin:10px 0 0;padding:0}
+.llist .pitem{align-items:flex-start}
+.llist .pitem .k{margin-top:5px}
+#toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw}
+#toast.on{opacity:1}
+.themebox{margin:0 0 18px;padding:12px 14px;border-radius:14px;background:var(--surface);border-left:4px solid var(--ex)}
+.themebox .lbl{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:2px}
+.plink{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px;color:var(--pose);text-decoration:none;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.plink svg{flex:none}
+.themebox p{margin:0;font:600 18px/1.35 var(--display);white-space:pre-wrap}
+.themefield{display:block;margin:0 0 16px}
+.themefield .lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:650}
+textarea{resize:vertical;min-height:64px;line-height:1.4}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:4px 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--pose)}
+.legend i.e{background:var(--ex);border-color:var(--ex)}
+.legend i.w{border-color:var(--swap);background:var(--swap)}
+</style>
+</head>
+<body>
+<form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="feedback"><input name="bot-field"><input name="name"><input name="email"><input name="kind"><textarea name="message"></textarea><input name="app-version">
+</form>
+<div id="app"></div>
+<div id="scrim" data-a="sheetclose"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Details"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="undo" role="status" aria-live="polite"><span id="undotxt"></span><button data-a="undo">Undo</button></div>
+<script type="application/json" id="starter">{"library":{"exercises":[{"anchors":["chair","revwar","low-boat-7wl0"],"id":"squat","muscles":["quads","glutes"],"name":"Squat","sections":["sq1","sq2","sunBp"],"weights":false},{"anchors":["chair","revwar"],"id":"narrowsquat","muscles":["quads","glutes"],"name":"Narrow Squat","sections":["sculpt","sq2"],"weights":true},{"anchors":["horse","chair"],"id":"sumosquat","muscles":["glutes","adductors","quads"],"name":"Sumo Squat","sections":["sq2","sculpt"],"weights":true},{"anchors":["chair","9090"],"id":"squatabd","muscles":["glutes","abductors"],"name":"Squat with Lateral Leg Raise","sections":["sq2"],"weights":true},{"anchors":["chair","horse"],"id":"squatheel","muscles":["quads","calves"],"name":"Squat with Heel Raise","sections":["sq2"],"weights":true},{"anchors":["chair","chairtwist"],"id":"squattwist","muscles":["quads","obliques"],"name":"Squat with Twist","sections":["sq2"],"weights":true},{"anchors":["chair"],"id":"chairpulse","muscles":["quads","glutes"],"name":"Chair Pulse","sections":["sunBp","sq1"],"weights":false},{"anchors":["chair","kneeling-lunge-fy8a","kneeling","plank","revwar"],"id":"curtsy","muscles":["glutes","quads"],"name":"Curtsy Lunge","sections":["sculpt","sq2","sq1"],"weights":true},{"anchors":["chair","crescent"],"id":"reverselunge","muscles":["glutes","quads"],"name":"Reverse Lunge","sections":["sculpt","sq2"],"weights":true},{"anchors":["lateral"],"id":"laterallungepulse","muscles":["adductors","glutes"],"name":"Lateral Lunge Pulse","sections":["sunBp","sq2"],"weights":false},{"anchors":["9090","crescent","kneeling-lunge-fy8a","slm","crescentair"],"id":"9090pulse","muscles":["quads","glutes"],"name":"90-90 Lunge","sections":["sculpt","sunBp","core","sq1"],"weights":false},{"anchors":["w3","9090","kneeling-lunge-fy8a","crescentair"],"id":"w3hinge","muscles":["hamstrings","glutes"],"name":"Warrior 3 to 90-90 Hinge","sections":["sculpt","core","sq1"],"weights":false},{"anchors":["w3"],"id":"backlegpulse","muscles":["glutes"],"name":"Back-Leg Lift Pulse","sections":["sculpt"],"weights":false},{"anchors":["mountain","horse"],"id":"calfraise","muscles":["calves"],"name":"Calf Raise","sections":["sq2"],"weights":true},{"anchors":["chair","mountain"],"id":"aroundworld","muscles":["shoulders"],"name":"Around the World","sections":["sculpt"],"weights":true},{"anchors":["chair","mountain","kneeling"],"id":"servers","muscles":["shoulders","biceps"],"name":"Servers","sections":["sculpt","bicep"],"weights":true},{"anchors":["chair","crescentair","crescent"],"id":"tricepkick","muscles":["triceps"],"name":"Triceps Kickback","sections":["sculpt"],"weights":true},{"anchors":["chair","mountain","crescent","kneeling"],"id":"overheadtri","muscles":["triceps"],"name":"Overhead Triceps Extension","sections":["sculpt"],"weights":true},{"anchors":["crescentair","crescent","chairair"],"id":"narrowrow","muscles":["back","biceps"],"name":"Narrow Row","sections":["sculpt"],"weights":true},{"anchors":["crescentair","crescent"],"id":"widerow","muscles":["upper back","rear delts"],"name":"Wide Row","sections":["sculpt"],"weights":true},{"anchors":["lateral","star","mountain"],"id":"uprightrow","muscles":["shoulders","traps"],"name":"Upright Row","sections":["sculpt","sunBp"],"weights":true},{"anchors":["mountain","9090","crescent","chair","kneeling","heelsit","slm"],"id":"bicepcurl","muscles":["biceps"],"name":"Biceps Curl","sections":["bicep","sculpt"],"weights":true},{"anchors":["mountain","9090","crescent","kneeling","heelsit"],"id":"hammercurl","muscles":["biceps","forearms"],"name":"Hammer Curl","sections":["bicep","sculpt"],"weights":true},{"anchors":["mountain","kneeling","heelsit"],"id":"widecurl","muscles":["biceps"],"name":"Wide-Arm Biceps Curl","sections":["bicep"],"weights":true},{"anchors":["slm","mountain","w2","chair","kneeling","crescent","9090","revwar"],"id":"shoulderpress","muscles":["shoulders","triceps"],"name":"Shoulder Press","sections":["sculpt"],"weights":true},{"anchors":["slm","mountain","supine","sideplank"],"id":"wideshoulder","muscles":["shoulders"],"name":"Wide Shoulder Press","sections":["sculpt"],"weights":true},{"anchors":["w2","mountain","slm","kneeling","crescent"],"id":"lateralraise","muscles":["shoulders"],"name":"Lateral Raise","sections":["sculpt"],"weights":true},{"anchors":["mountain","chair","crescent"],"id":"frontraise","muscles":["shoulders"],"name":"Front Raise","sections":["sculpt"],"weights":true},{"anchors":["w2"],"id":"rotatorcuff","muscles":["rotator cuff"],"name":"Rotator Cuff Slides","sections":["sculpt"],"weights":true},{"anchors":["w2","horse","9090","kneeling"],"id":"obliquedip","muscles":["obliques"],"name":"Oblique Dips","sections":["sculpt","core"],"weights":true},{"anchors":["w2","horse","kneeling","slm","9090"],"id":"obliquetwist","muscles":["obliques"],"name":"Oblique Twist","sections":["sculpt","core"],"weights":true},{"anchors":["3leg","plank","tabletop","revwar"],"id":"obliquecrunch","muscles":["obliques"],"name":"Oblique Crunch","sections":["sculpt","core"],"weights":false},{"anchors":["plank","kneelingplank","kneeling"],"id":"pushup","muscles":["chest","triceps"],"name":"Wide-Arm Push-up","sections":["bicep"],"weights":false},{"anchors":["plank","kneelingplank","kneeling"],"id":"narrowpushup","muscles":["triceps","chest"],"name":"Narrow Push-up","sections":["bicep"],"weights":false},{"anchors":["plank","sideplank"],"id":"renegaderow","muscles":["back","core"],"name":"Renegade Row","sections":["bicep","core"],"weights":true},{"anchors":["supine","bridge","slm"],"id":"chestpress","muscles":["chest","triceps"],"name":"Chest Press","sections":["gc","sculpt"],"weights":true},{"anchors":["supine","bridge"],"id":"chestfly","muscles":["chest"],"name":"Chest Fly","sections":["gc"],"weights":true},{"anchors":["supine","bridge"],"id":"skullcrusher","muscles":["triceps"],"name":"Skull Crusher","sections":["gc"],"weights":true},{"anchors":["supine","bridge","tabletop"],"id":"pullover","muscles":["lats","core"],"name":"Pullover","sections":["gc","core"],"weights":true},{"anchors":["bridge","sideplank","lounging-lizard-n37x","plank"],"id":"hiplift","muscles":["glutes","hamstrings"],"name":"Hip Lift","sections":["gc","sculpt","core"],"weights":false},{"anchors":["bridge"],"id":"butterflybridge","muscles":["glutes","abductors"],"name":"Butterfly Bridge","sections":["gc"],"weights":false},{"anchors":["bridge","supine"],"id":"singlelegbridge","muscles":["glutes","hamstrings"],"name":"Single-Leg Bridge","sections":["gc","sculpt"],"weights":false},{"anchors":["mountain"],"id":"jumprope","muscles":["calves","cardio"],"name":"Jump Rope","sections":["cardio"],"weights":false},{"anchors":["mountain","star"],"id":"jacks","muscles":["cardio"],"name":"Jumping Jacks","sections":["cardio"],"weights":false},{"anchors":["chair"],"id":"quickfeet","muscles":["cardio"],"name":"Quick Feet","sections":["cardio"],"weights":false},{"anchors":["chair"],"id":"skaters","muscles":["glutes","cardio"],"name":"Skaters","sections":["cardio"],"weights":false},{"anchors":["mountain"],"id":"highknees","muscles":["hip flexors","cardio"],"name":"High Knees","sections":["cardio"],"weights":false},{"anchors":["chair","revwar"],"id":"squatjump","muscles":["quads","glutes","cardio"],"name":"Squat Jump","sections":["cardio"],"weights":false},{"anchors":["plank","revwar"],"id":"planktoetaps","muscles":["core","cardio"],"name":"Plank Toe Taps","sections":["cardio"],"weights":false},{"anchors":["plank"],"id":"plankjacks","muscles":["core","cardio"],"name":"Plank Jacks","sections":["cardio"],"weights":false},{"anchors":["plank","revwar"],"id":"mountainclimbers","muscles":["core","cardio"],"name":"Mountain Climbers","sections":["cardio","core"],"weights":false},{"anchors":["plank"],"id":"shouldertaps","muscles":["core","shoulders"],"name":"Plank Shoulder Taps","sections":["cardio","core"],"weights":false},{"anchors":["plank","chair","revwar"],"id":"lowburpee","muscles":["full body","cardio"],"name":"Low Burpee","sections":["cardio"],"weights":false},{"anchors":["plank","chair"],"id":"burpee","muscles":["full body","cardio"],"name":"Burpee","sections":["cardio"],"weights":false},{"anchors":["supine","reclinedbound"],"id":"crunch","muscles":["abs"],"name":"Crunch","sections":["core","int","sculpt"],"weights":false},{"anchors":["supine"],"id":"bicycle","muscles":["obliques","abs"],"name":"Bicycle Twists","sections":["core"],"weights":false},{"anchors":["supine","bridge","tabletop"],"id":"deadbug","muscles":["deep core"],"name":"Dead Bug","sections":["core"],"weights":false},{"anchors":["supine"],"id":"cherrypicker","muscles":["abs","obliques"],"name":"Cherry Pickers","sections":["core"],"weights":true},{"anchors":["supine","lutw","low-boat-7wl0","bridge","tabletop"],"id":"leglower","muscles":["lower abs"],"name":"Leg Lowers","sections":["core","gc"],"weights":false},{"anchors":["lutw","supine"],"id":"lutwcrunch","muscles":["abs"],"name":"Legs-Up Crunch","sections":["core"],"weights":false},{"anchors":["boat","supine"],"id":"russiantwist","muscles":["obliques"],"name":"Russian Twist","sections":["core"],"weights":true},{"anchors":["supine","low-boat-7wl0"],"id":"hollowhold","muscles":["abs"],"name":"Hollow Hold","sections":["core"],"weights":false},{"anchors":["plank","forearmplank"],"id":"plankhold","muscles":["core","shoulders"],"name":"Plank Hold","sections":["core","int"],"weights":false},{"anchors":["revwar"],"id":"plank-walk-outs-t8j6","muscles":[],"name":"Plank Walk Outs","sections":["cardio"],"weights":false},{"anchors":["9090"],"id":"woodchopper-ke6z","muscles":[],"name":"Woodchopper","sections":["sculpt"],"weights":false},{"anchors":["w2","extside"],"id":"bow-and-arrow-6k3h","muscles":[],"name":"Bow and Arrow","sections":["sculpt"],"weights":false},{"anchors":["9090"],"id":"kick-through-k5ga","muscles":[],"name":"Kick Through","sections":[],"weights":false},{"anchors":["9090"],"id":"lunge-to-kick-hquv","muscles":[],"name":"Lunge to Kick","sections":[],"weights":false},{"anchors":["tabletop"],"id":"donkey-kicks-gaqo","muscles":[],"name":"Donkey Kicks","sections":[],"weights":false},{"anchors":["tabletop"],"id":"fire-hydrants-ru7k","muscles":[],"name":"Fire Hydrants","sections":[],"weights":false},{"anchors":["supine"],"id":"seated-oblique-rows-8n5c","muscles":[],"name":"Seated Oblique Rows","sections":["core"],"weights":false},{"anchors":["supine"],"id":"full-body-rollups-cykn","muscles":[],"name":"Full Body Rollups","sections":["core"],"weights":false},{"anchors":["kneeling"],"id":"wide-servers-v252","muscles":[],"name":"Wide Servers","sections":["bicep"],"weights":false},{"anchors":["kneeling"],"id":"high-bicep-curl-lozp","muscles":[],"name":"High Bicep Curl","sections":["bicep"],"weights":false},{"anchors":["kneeling"],"id":"high-wide-bicep-curl-0lhe","muscles":[],"name":"High Wide Bicep Curl","sections":["bicep"],"weights":false},{"anchors":["tabletop"],"id":"rainbow-leg-lifts-fykq","muscles":[],"name":"Rainbow Leg Lifts","sections":[],"weights":false},{"anchors":["bear"],"id":"bear-twists-ko8x","muscles":[],"name":"Bear Twists","sections":["sculpt"],"weights":false},{"anchors":["birddog","tabletop"],"id":"pilates-pushups-ofe6","muscles":[],"name":"Pilates Pushups","sections":["int"],"weights":false},{"anchors":[],"id":"knee-raise-u8d0","muscles":[],"name":"Knee Raise","sections":[],"weights":false},{"anchors":[],"id":"heel-raise-r8md","muscles":[],"name":"Heel Raise","sections":[],"weights":false},{"anchors":["plank"],"id":"knee-taps-34vn","muscles":[],"name":"Knee Taps","sections":["sunA","sunB","sculpt","sq2"],"weights":false},{"anchors":["lowlunge","crescentair"],"id":"shiva-squat-h8dp","muscles":[],"name":"Shiva Squat","sections":["sculpt"],"weights":false},{"anchors":["slm","w2"],"id":"side-lunge-a0tf","muscles":[],"name":"Side Lunge","sections":["sculpt"],"weights":false},{"anchors":[],"id":"punch-7kkm","muscles":[],"name":"Punch","sections":[],"weights":false},{"anchors":[],"id":"hamstring-extension-c1n1","muscles":[],"name":"Hamstring Extension","sections":[],"weights":false},{"anchors":["sideplank"],"id":"needle-threads-vmp8","muscles":[],"name":"Needle Threads","sections":["sculpt","sq2"],"weights":false},{"anchors":["plank"],"id":"bear-walks-1518","muscles":[],"name":"Bear Walks","sections":[],"weights":false},{"anchors":[],"id":"clamshell-lyj0","muscles":[],"name":"Clamshell","sections":[],"weights":false},{"anchors":["sideplank","revwar"],"id":"lateral-leg-raise-vkoh","muscles":[],"name":"Lateral Leg Raise","sections":["sq1","core"],"weights":false},{"anchors":["sideplank","kneeling-lunge-fy8a"],"id":"windmill-cevh","muscles":[],"name":"Windmill","sections":[],"weights":false},{"anchors":["sideplank"],"id":"oblique-pushup-d4cm","muscles":[],"name":"Oblique Pushup","sections":["sq2"],"weights":false},{"anchors":["slm"],"id":"single-leg-mountain-knee-raise-ibrr","muscles":[],"name":"Single Leg Mountain Knee Raise","sections":["sculpt"],"weights":false},{"anchors":["tabletop"],"id":"tabletop-shiva-t8a3","muscles":[],"name":"Tabletop Shiva","sections":[],"weights":false},{"anchors":[],"id":"tricep-pushup-xdri","muscles":[],"name":"Tricep Pushup","sections":[],"weights":false},{"anchors":["chair","9090","slm","revwar"],"id":"step-back-lunge-ydum","muscles":[],"name":"Step Back Lunge","sections":["sq2","sculpt"],"weights":false},{"anchors":["chair","crescentair","lowlunge","slm"],"id":"warrior-3-leg-lift-avb2","muscles":[],"name":"Warrior 3 Leg Lift","sections":["sq2","sculpt"],"weights":false},{"anchors":["9090","slm"],"id":"kickstand-single-leg-rdl-pcsy","muscles":[],"name":"Kickstand Single Leg RDL","sections":["sculpt"],"weights":false},{"anchors":[],"id":"pushup-lrj0","muscles":[],"name":"Pushup","sections":[],"weights":false},{"anchors":[],"id":"down-dog-reload-ho3d","muscles":[],"name":"Down Dog Reload","sections":[],"weights":false},{"anchors":["bridge","tabletop"],"id":"glute-bridge-glm1","muscles":[],"name":"Glute Bridge","sections":["sculpt","gc"],"weights":false},{"anchors":[],"id":"narrow-chest-press-qdsk","muscles":[],"name":"Narrow chest press","sections":[],"weights":false},{"anchors":[],"id":"book-arms-xr5f","muscles":[],"name":"Book Arms","sections":[],"weights":false},{"anchors":["9090","crescent"],"id":"good-mornings-y7lq","muscles":[],"name":"Good Mornings","sections":["sculpt"],"weights":false},{"anchors":["plank"],"id":"hip-twist-a9g8","muscles":[],"name":"Hip Twist","sections":["core"],"weights":false},{"anchors":["tabletop"],"id":"leg-extension-alxi","muscles":[],"name":"Leg extension","sections":[],"weights":false},{"anchors":["bridge","revwar"],"id":"toe-tap-1n69","muscles":[],"name":"Toe tap","sections":["gc","sq2"],"weights":false},{"anchors":[],"id":"boat-0l2h","muscles":[],"name":"Boat","sections":[],"weights":false},{"anchors":["horse"],"id":"kettlebell-swing-t7j0","muscles":[],"name":"Kettlebell Swing","sections":["sculpt"],"weights":false},{"anchors":[],"id":"cross-body-straight-arm-raise-z019","muscles":[],"name":"Cross Body Straight Arm Raise","sections":[],"weights":false},{"anchors":["gate-dj6g"],"id":"gate-lowers-dx99","muscles":[],"name":"Gate Lowers","sections":["core"],"weights":false},{"anchors":[],"id":"overhead-press-rfye","muscles":[],"name":"Overhead Press","sections":[],"weights":false},{"anchors":["sideplank"],"id":"side-plank-lower-leg-lift-h6pq","muscles":[],"name":"Side Plank Lower Leg Lift","sections":["sculpt"],"weights":false},{"anchors":[],"id":"hinge-ekxa","muscles":[],"name":"Hinge","sections":[],"weights":false},{"anchors":[],"id":"butterfly-knees-mrcq","muscles":[],"name":"Butterfly Knees","sections":[],"weights":false},{"anchors":[],"id":"three-legged-dog-aq39","muscles":[],"name":"Three legged dog","sections":[],"weights":false}],"poses":[{"id":"9090","name":"90-90 Lunge","next":["crescent","w3","lowlunge","slm"],"sections":["sunBp","sculpt","sq2","sunB","sq1"],"sk":""},{"id":"childs","name":"Child's Pose","next":["tabletop","kneeling","side-stretch-h11d"],"sections":["int","surr"],"sk":"Balasana"},{"id":"tabletop","name":"Tabletop","next":["cow","cat","thread","birddog","bear","downdog","plank","kneeling","kneelingplank","3leg","kneeling-lunge-fy8a","sideplank"],"sections":["int","bicep"],"sk":""},{"id":"cow","name":"Cow","next":["cat"],"sections":["int"],"sk":"Bitilasana"},{"id":"cat","name":"Cat","next":["cow","tabletop"],"sections":["int"],"sk":"Marjaryasana"},{"id":"thread","name":"Thread the Needle","next":["tabletop"],"sections":["int","surr"],"sk":"Parsva Balasana"},{"id":"birddog","name":"Bird Dog","next":["tabletop","sideplank"],"sections":["int","core"],"sk":""},{"id":"bear","name":"Bear","next":["plank","downdog"],"sections":["int","core","cardio","sculpt"],"sk":""},{"id":"puppy","name":"Puppy Pose","next":["childs","tabletop"],"sections":["int","surr"],"sk":"Uttana Shishosana"},{"id":"downdog","name":"Down Dog","next":["3leg","fold","plank","ragdoll","lowlunge"],"sections":["int","sunA","sunB","sculpt"],"sk":"Adho Mukha Svanasana"},{"id":"ragdoll","name":"Ragdoll","next":["mountain","fold"],"sections":["int"],"sk":""},{"id":"attention","name":"Stand at Attention","next":["mountain"],"sections":["sunA","int"],"sk":"Samasthiti"},{"id":"mountain","name":"Mountain","next":["fold","chair","open-twist-qwvb","halfway","attention"],"sections":["sunA","sunB","bicep","cardio"],"sk":"Tadasana"},{"id":"fold","name":"Forward Fold","next":["halfway","mountain","chair"],"sections":["sunA","sunB","sunBp","sculpt","int"],"sk":"Uttanasana"},{"id":"halfway","name":"Halfway Lift","next":["fold","plank","mountain","chair"],"sections":["sunA","sunB","sunBp","sculpt","int"],"sk":"Ardha Uttanasana"},{"id":"plank","name":"High Plank","next":["lowplank","downdog","sideplank","forearmplank","kneelingplank","bear"],"sections":["sunA","sunB","sculpt","cardio","core","bicep","sq2"],"sk":"Phalakasana"},{"id":"lowplank","name":"Low Plank","next":["updog","cobra"],"sections":["sunA","sunB","sculpt"],"sk":"Chaturanga Dandasana"},{"id":"updog","name":"Up Dog","next":["downdog"],"sections":["sunA","sunB","sculpt"],"sk":"Urdhva Mukha Svanasana"},{"id":"cobra","name":"Cobra","next":["downdog","childs"],"sections":["sunA","surr"],"sk":"Bhujangasana"},{"id":"chair","name":"Chair","next":["chairair","chairtwist","fold","mountain","crescent","3leg"],"sections":["sunB","sunBp","sculpt","sq1","sq2"],"sk":"Utkatasana"},{"id":"chairair","name":"Chair with Airplane Arms","next":["chair","slm","crescentair"],"sections":["sunB","sunBp","sculpt"],"sk":""},{"id":"chairtwist","name":"Twisted Chair","next":["chair"],"sections":["sunBp","sculpt","sq2"],"sk":"Parivrtta Utkatasana"},{"id":"3leg","name":"Three-Legged Dog","next":["lowlunge","crescent","downdog"],"sections":["sunB","sunBp","sculpt"],"sk":"Eka Pada Adho Mukha Svanasana"},{"id":"lowlunge","name":"Low Lunge","next":["crescent","lizard","halfsplits"],"sections":["sunB","sunBp","sculpt"],"sk":""},{"id":"crescent","name":"Crescent Lunge","next":["crescentair","w2","9090","revcrescent","w3","slm"],"sections":["sunB","sunBp","sculpt"],"sk":"Anjaneyasana"},{"id":"crescentair","name":"Crescent with Airplane Arms","next":["crescent","slm","w3","9090"],"sections":["sunB","sunBp","sculpt"],"sk":""},{"id":"slm","name":"Single-Leg Mountain","next":["crescentair","tree","w3","w2","horse","9090"],"sections":["sunB","sunBp","sculpt","core"],"sk":""},{"id":"w3","name":"Warrior 3","next":["9090","crescentair","halfmoon","slm"],"sections":["sunBp","sculpt"],"sk":"Virabhadrasana III"},{"id":"w2","name":"Warrior 2","next":["revwar","star","extside","triangle"],"sections":["sunB","sunBp","sculpt"],"sk":"Virabhadrasana II"},{"id":"revwar","name":"Reverse Warrior","next":["w2","plank","revcrescent","tabletop","9090"],"sections":["sunB","sunBp","sculpt"],"sk":"Viparita Virabhadrasana"},{"id":"star","name":"Star","next":["horse","w2"],"sections":["sculpt","sq2","cardio","sunB"],"sk":"Utthita Tadasana"},{"id":"horse","name":"Horse","next":["star","malasana","w2"],"sections":["sculpt","sq2","sunB"],"sk":"Utkata Konasana"},{"id":"extside","name":"Extended Side Angle","next":["revwar","w2","sideplank"],"sections":["sunBp","sculpt","sunB"],"sk":"Utthita Parsvakonasana"},{"id":"triangle","name":"Triangle","next":["halfmoon","w2"],"sections":["sunBp","sculpt"],"sk":"Utthita Trikonasana"},{"id":"halfmoon","name":"Half Moon","next":["w3"],"sections":["sunBp","sculpt"],"sk":"Ardha Chandrasana"},{"id":"revcrescent","name":"Twisted Crescent","next":["crescent"],"sections":["sunBp","sculpt","sunB"],"sk":"Parivrtta Anjaneyasana"},{"id":"lateral","name":"Lateral Lunge","next":["star","malasana"],"sections":["sunBp","sq2","sculpt"],"sk":"Skandasana"},{"id":"malasana","name":"Garland","next":["fold"],"sections":["sq2","surr"],"sk":"Malasana"},{"id":"tree","name":"Tree","next":["mountain"],"sections":["sunBp"],"sk":"Vrksasana"},{"id":"sideplank","name":"Side Plank","next":["plank","kneeling-lunge-fy8a","lounging-lizard-n37x","supine","gate-dj6g"],"sections":["sunBp","sculpt","core","sq2"],"sk":"Vasisthasana"},{"id":"forearmplank","name":"Forearm Plank","next":["plank","childs"],"sections":["core","cardio"],"sk":""},{"id":"boat","name":"Boat","next":["supine","low-boat-7wl0"],"sections":["core"],"sk":"Navasana"},{"id":"supine","name":"Lying on Back","next":["bridge","happybaby","fig4","9090","tabletop","boat","sideplank"],"sections":["gc","core","surr","sculpt"],"sk":""},{"id":"bridge","name":"Bridge","next":["supine"],"sections":["gc","surr","sculpt"],"sk":"Setu Bandha Sarvangasana"},{"id":"lutw","name":"Legs to Sky","next":["supine"],"sections":["core"],"sk":""},{"id":"fig4","name":"Supine Figure Four","next":["happybaby","supinetwist"],"sections":["surr","sculpt"],"sk":""},{"id":"happybaby","name":"Happy Baby","next":["supinetwist","full-body-stretch-nge7"],"sections":["surr"],"sk":"Ananda Balasana"},{"id":"supinetwist","name":"Supine Twist","next":["savasana"],"sections":["surr"],"sk":"Jathara Parivartanasana"},{"id":"kneestochest","name":"Knees to Chest","next":["supinetwist"],"sections":["surr","core"],"sk":"Apanasana"},{"id":"pigeon","name":"Pigeon","next":["downdog"],"sections":["surr"],"sk":"Eka Pada Rajakapotasana"},{"id":"lizard","name":"Lizard","next":["lowlunge"],"sections":["sunBp","surr"],"sk":"Utthan Pristhasana"},{"id":"halfsplits","name":"Half Splits","next":["lowlunge"],"sections":["sunBp","surr"],"sk":"Ardha Hanumanasana"},{"id":"reclinedbound","name":"Reclined Bound Angle","next":["savasana"],"sections":["surr"],"sk":"Supta Baddha Konasana"},{"id":"seatedfold","name":"Seated Forward Fold","next":["supine"],"sections":["surr"],"sk":"Paschimottanasana"},{"id":"savasana","name":"Savasana","next":["easy"],"sections":["surr"],"sk":"Savasana"},{"id":"easy","name":"Easy Seat","next":["seatedfold","seated-butterfly-qln4"],"sections":["int","surr"],"sk":"Sukhasana"},{"id":"kneeling","name":"Tall Kneeling","next":["kneelingplank","tabletop","childs","kneeling-lunge-fy8a","plank"],"sections":["bicep","int","core"],"sk":""},{"id":"kneelingplank","name":"Kneeling Plank","next":["plank","childs","tabletop"],"sections":["bicep","core","cardio"],"sk":""},{"id":"heelsit","name":"Seated on Heels","next":["kneeling","childs"],"sections":["bicep","int","surr"],"sk":"Vajrasana"},{"id":"side-stretch-h11d","name":"Side Stretch","next":[],"sections":["int"],"sk":""},{"id":"open-twist-qwvb","name":"Open Twist","next":[],"sections":["sunA"],"sk":""},{"id":"low-boat-7wl0","name":"Low Boat","next":[],"sections":["core"],"sk":""},{"id":"full-body-stretch-nge7","name":"Full Body Stretch","next":["ball-f572"],"sections":["surr"],"sk":""},{"id":"ball-f572","name":"Ball","next":[],"sections":["surr"],"sk":""},{"id":"kneeling-lunge-fy8a","name":"Kneeling Lunge","next":["kneeling","slm"],"sections":["core"],"sk":""},{"id":"lounging-lizard-n37x","name":"Lounging Lizard","next":["lowlunge"],"sections":["sculpt"],"sk":""},{"id":"gate-dj6g","name":"Gate","next":["sideplank"],"sections":["core"],"sk":""},{"id":"seated-butterfly-qln4","name":"Seated Butterfly","next":[],"sections":["surr"],"sk":""}]},"classes":[{"id":"template","data":{"base":true,"name":"Class template","updatedAt":1798000000000,"blocks":[{"id":"d7","type":"int","steps":[{"id":"d1","k":"pose","ref":"childs"},{"id":"d2","k":"pose","ref":"tabletop"},{"id":"d3","k":"pose","ref":"cow"},{"id":"d4","k":"pose","ref":"cat"},{"id":"d5","k":"pose","ref":"downdog"},{"id":"d6","k":"marker","text":"Set intention"}]},{"id":"d12","type":"sunA","steps":[{"id":"d8","k":"pose","ref":"mountain"},{"id":"d9","k":"pose","ref":"fold"},{"id":"d10","k":"pose","ref":"halfway"},{"id":"d11","k":"flow"}]},{"id":"d23","type":"sunB","steps":[{"id":"d13","k":"pose","ref":"chair"},{"id":"d14","k":"pose","ref":"fold"},{"id":"d15","k":"pose","ref":"halfway"},{"id":"d16","k":"flow"},{"id":"d22","k":"sides","steps":[{"id":"d17","k":"pose","ref":"3leg"},{"id":"d18","k":"pose","ref":"crescent"},{"id":"d19","k":"pose","ref":"w2"},{"id":"d20","k":"pose","ref":"revwar"},{"id":"d21","k":"flow"}]}]},{"id":"d24","type":"bicep","steps":[]},{"id":"d25","type":"sq1","steps":[]},{"id":"d26","type":"cardio","steps":[]},{"id":"d32","type":"sculpt","steps":[{"id":"d31","k":"sides","steps":[{"id":"d27","k":"pose","ref":"chair"},{"id":"d28","k":"pose","ref":"crescent"},{"id":"d29","k":"pose","ref":"w2"},{"id":"d30","k":"flow"}]}]},{"id":"d33","type":"sq2","steps":[]},{"id":"d35","type":"gc","steps":[{"id":"d34","k":"pose","ref":"bridge"}]},{"id":"d37","type":"core","steps":[{"id":"d36","k":"pose","ref":"supine"}]},{"id":"d41","type":"surr","steps":[{"id":"d38","k":"pose","ref":"fig4"},{"id":"d39","k":"pose","ref":"supinetwist"},{"id":"d40","k":"pose","ref":"savasana"}]}]}},{"id":"sample-class","data":{"emma":true,"base":false,"name":"Sample Sculpt Class","theme":"Strength in steadiness","updatedAt":1798000000001,"blocks":[{"id":"d52","type":"int","steps":[{"id":"d42","k":"pose","ref":"childs"},{"id":"d43","k":"pose","ref":"tabletop"},{"id":"d44","k":"pose","ref":"cow"},{"id":"d45","k":"pose","ref":"cat"},{"id":"d47","k":"sides","steps":[{"id":"d46","k":"pose","ref":"birddog"}]},{"id":"d48","k":"pose","ref":"downdog"},{"id":"d49","k":"pose","ref":"ragdoll"},{"id":"d50","k":"pose","ref":"mountain"},{"id":"d51","k":"marker","text":"Set intention"}]},{"id":"d59","type":"sunA","steps":[{"id":"d53","k":"pose","ref":"mountain"},{"id":"d54","k":"pose","ref":"fold"},{"id":"d55","k":"pose","ref":"halfway"},{"id":"d56","k":"pose","ref":"plank"},{"id":"d57","k":"ex","ref":"knee-taps-34vn"},{"id":"d58","k":"flow"}]},{"id":"d74","type":"sunB","steps":[{"id":"d60","k":"pose","ref":"chair"},{"id":"d61","k":"pose","ref":"chairair"},{"id":"d62","k":"pose","ref":"chair"},{"id":"d63","k":"pose","ref":"fold"},{"id":"d64","k":"pose","ref":"halfway"},{"id":"d65","k":"flow"},{"id":"d73","k":"sides","steps":[{"id":"d66","k":"pose","ref":"3leg"},{"id":"d67","k":"pose","ref":"lowlunge"},{"id":"d68","k":"pose","ref":"crescent"},{"id":"d69","k":"pose","ref":"crescentair"},{"id":"d70","k":"pose","ref":"w2"},{"id":"d71","k":"pose","ref":"revwar"},{"id":"d72","k":"flow"}]}]},{"id":"d83","type":"bicep","steps":[{"id":"d75","k":"pose","ref":"plank"},{"id":"d76","k":"ex","ref":"pushup"},{"id":"d77","k":"pose","ref":"kneeling"},{"id":"d78","k":"build","parts":[{"ref":"bicepcurl"},{"ref":"hammercurl"}]},{"id":"d79","k":"pose","ref":"plank"},{"id":"d80","k":"ex","ref":"narrowpushup"},{"id":"d81","k":"pose","ref":"kneeling"},{"id":"d82","k":"ex","ref":"widecurl","mods":["Pulse finisher"]}]},{"id":"d88","type":"sq1","steps":[{"id":"d84","k":"ex","ref":"squat","mods":["2-count"]},{"id":"d85","k":"ex","ref":"squat","mods":["Tempo"]},{"id":"d86","k":"ex","ref":"squat","mods":["Hold"]},{"id":"d87","k":"ex","ref":"squat","mods":["Pulse"]}]},{"id":"d93","type":"cardio","steps":[{"id":"d89","k":"ex","ref":"jumprope"},{"id":"d90","k":"ex","ref":"jacks"},{"id":"d91","k":"ex","ref":"highknees"},{"id":"d92","k":"ex","ref":"skaters"}]},{"id":"d116","type":"sculpt","steps":[{"id":"d115","k":"sides","steps":[{"id":"d94","k":"pose","ref":"chair"},{"id":"d95","k":"build","parts":[{"ref":"narrowsquat","with":"frontraise","withAlt":"lateralraise"},{"ref":"curtsy"}]},{"id":"d96","k":"pose","ref":"fold"},{"id":"d97","k":"pose","ref":"halfway"},{"id":"d98","k":"flow"},{"id":"d99","k":"pose","ref":"3leg"},{"id":"d100","k":"ex","ref":"obliquecrunch","mods":["Pulse"]},{"id":"d101","k":"pose","ref":"lowlunge"},{"id":"d102","k":"pose","ref":"crescent"},{"id":"d103","k":"ex","ref":"9090pulse","with":"bicepcurl","withAlt":"hammercurl"},{"id":"d104","k":"pose","ref":"crescentair"},{"id":"d105","k":"build","parts":[{"ref":"narrowrow","alt":"widerow"},{"ref":"tricepkick"}]},{"id":"d106","k":"pose","ref":"w2"},{"id":"d107","k":"build","parts":[{"ref":"obliquedip"},{"ref":"obliquetwist"}]},{"id":"d108","k":"pose","ref":"star"},{"id":"d109","k":"pose","ref":"horse"},{"id":"d110","k":"ex","ref":"sumosquat","mods":["Hold","Pulse"]},{"id":"d111","k":"pose","ref":"star"},{"id":"d112","k":"pose","ref":"w2"},{"id":"d113","k":"pose","ref":"revwar"},{"id":"d114","k":"flow"}]}]},{"id":"d121","type":"sq2","steps":[{"id":"d117","k":"pose","ref":"chair"},{"id":"d118","k":"ex","ref":"squatabd"},{"id":"d119","k":"ex","ref":"squatheel"},{"id":"d120","k":"ex","ref":"squattwist"}]},{"id":"d125","type":"gc","steps":[{"id":"d122","k":"pose","ref":"bridge"},{"id":"d123","k":"build","parts":[{"ref":"hiplift","with":"chestpress"},{"ref":"butterflybridge","with":"chestfly"}]},{"id":"d124","k":"ex","ref":"skullcrusher"}]},{"id":"d131","type":"core","steps":[{"id":"d126","k":"ex","ref":"crunch"},{"id":"d127","k":"ex","ref":"deadbug"},{"id":"d128","k":"ex","ref":"bicycle"},{"id":"d129","k":"ex","ref":"leglower"},{"id":"d130","k":"ex","ref":"hollowhold","mods":["Hold"]}]},{"id":"d137","type":"surr","steps":[{"id":"d132","k":"pose","ref":"fig4","note":"Add a twist"},{"id":"d133","k":"pose","ref":"happybaby"},{"id":"d134","k":"pose","ref":"supinetwist"},{"id":"d135","k":"pose","ref":"savasana"},{"id":"d136","k":"pose","ref":"easy"}]}]}}],"blocks":[{"id":"demo-core","data":{"kind":"block","name":"Core","updatedAt":1798000000100,"blocks":[{"id":"d143","type":"core","steps":[{"id":"d138","k":"pose","ref":"supine"},{"id":"d139","k":"ex","ref":"crunch"},{"id":"d140","k":"ex","ref":"bicycle"},{"id":"d141","k":"ex","ref":"cherrypicker"},{"id":"d142","k":"ex","ref":"leglower"}]}]}},{"id":"demo-plank","data":{"kind":"block","name":"Plank & Side Plank","updatedAt":1798000000100,"blocks":[{"id":"d151","type":"custom","steps":[{"id":"d144","k":"pose","ref":"plank"},{"id":"d145","k":"ex","ref":"shouldertaps"},{"id":"d146","k":"ex","ref":"mountainclimbers","mods":["Slow"]},{"id":"d150","k":"sides","steps":[{"id":"d147","k":"pose","ref":"sideplank"},{"id":"d148","k":"ex","ref":"needle-threads-vmp8"},{"id":"d149","k":"ex","ref":"hiplift"}]}],"focus":"core","name":"Plank & Side Plank"}]}},{"id":"demo-sq2","data":{"kind":"block","name":"Squats 2.0","updatedAt":1798000000100,"blocks":[{"id":"d156","type":"sq2","steps":[{"id":"d152","k":"pose","ref":"chair"},{"id":"d155","k":"sides","steps":[{"id":"d153","k":"ex","ref":"squat","mods":["Hold"]},{"id":"d154","k":"build","parts":[{"ref":"curtsy"},{"ref":"calfraise"}]}]}]}]}},{"id":"demo-cardio","data":{"kind":"block","name":"Cardio","updatedAt":1798000000100,"blocks":[{"id":"d162","type":"cardio","steps":[{"id":"d157","k":"pose","ref":"plank"},{"id":"d158","k":"ex","ref":"planktoetaps"},{"id":"d159","k":"ex","ref":"plankjacks"},{"id":"d160","k":"ex","ref":"lowburpee"},{"id":"d161","k":"ex","ref":"squatjump"}]}]}},{"id":"demo-glutes","data":{"kind":"block","name":"Tabletop Glutes","updatedAt":1798000000100,"blocks":[{"id":"d168","type":"custom","steps":[{"id":"d163","k":"pose","ref":"tabletop"},{"id":"d167","k":"sides","steps":[{"id":"d164","k":"ex","ref":"donkey-kicks-gaqo","mods":["Pulse"]},{"id":"d165","k":"ex","ref":"fire-hydrants-ru7k","mods":["Pulse"]},{"id":"d166","k":"pose","ref":"birddog"}]}],"focus":"lower","name":"Tabletop Glutes"}]}},{"id":"demo-surr","data":{"kind":"block","name":"Surrender","updatedAt":1798000000100,"blocks":[{"id":"d173","type":"surr","steps":[{"id":"d169","k":"pose","ref":"fig4"},{"id":"d170","k":"pose","ref":"happybaby"},{"id":"d171","k":"pose","ref":"supinetwist"},{"id":"d172","k":"pose","ref":"savasana"}]}]}}]}</script>
+<script>
+const BUCKETS=[
+ {id:'int',name:'Integration',locked:true,intent:'Connect to breath, warm the spine. 3–5 poses.'},
+ {id:'sunA',name:'Sun A',locked:true,intent:'Warm the spine and set a breath-to-movement rhythm.'},
+ {id:'sunB',name:'Sun B',locked:true,intent:'Build heat, open the hips, add lateral flexion.'},
+ {id:'sunBp',name:'Sun B+',locked:true,optional:true,intent:'Preview a movement students will see later.'},
+ {id:'bicep',name:'Biceps & Push-ups',intent:'Chest, biceps and upper body.'},
+ {id:'sq1',name:'Squats 1.0',intent:'Legs focus, finish the full-body warm-up.'},
+ {id:'cardio',name:'Cardio',intent:'Raise the heart rate, fast-twitch fibers.'},
+ {id:'sculpt',name:'Sculpt Series',intent:'Upper-body sculpting in Sun B poses, lower-body holds.'},
+ {id:'sq2',name:'Squats 2.0',intent:'Overload the legs with added options.'},
+ {id:'gc',name:'Glutes & Chest',intent:'Open the front hips, glutes, more chest.'},
+ {id:'core',name:'Core',intent:'Strengthen the whole core cylinder.'},
+ {id:'surr',name:'Surrender',end:true,intent:'Counter poses, rest, two minutes of silence.'}
+];
+const BUCKET=Object.fromEntries(BUCKETS.map(b=>[b.id,b]));
+const MODS=['2-count','Tempo','Hold','Pulse','Pulse finisher','Slow','Block','Stilts'];
+const modList=cur=>[...MODS,...(cur||[]).filter(m=>!MODS.includes(m))];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const stable=o=>Array.isArray(o)?'['+o.map(stable).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).filter(k=>k!=='id'||!('blocks' in o)).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}':JSON.stringify(o);
+const overlap=(a,b)=>(a||[]).some(x=>(b||[]).includes(x));
+
+let cmpA='',cmpB='';
+let DB=null,LIB={poses:{},exercises:{}},CLASSES={},BANK={},JOURNAL={},status='loading',backView='home',jPlan='',jRating='';
+let view='home',curId=null,mode='review',libTab='poses',libQ='';
+const sideView={},dirty=new Map(),timers={},inflight={};
+const cur=()=>CLASSES[curId]||BANK[curId];
+const docOf=id=>CLASSES[id]||BANK[id];
+const isBankDoc=c=>!!c&&c.kind==='block';
+const FOCUS={upper:{name:'Upper body',secs:['bicep','gc']},lower:{name:'Lower body',secs:['sq1','sq2','gc']},core:{name:'Core',secs:['core']},other:{name:'Other',secs:[]}};
+const cf=b=>b.type==='custom'?(b.focus||'other'):null;
+const BANKGROUPS=[
+ {name:'Integration',m:b=>b.type==='int'},
+ {name:'Sun A',m:b=>b.type==='sunA'},
+ {name:'Sun B',m:b=>b.type==='sunB'||b.type==='sunBp'},
+ {name:'Biceps, push-ups & upper body',m:b=>b.type==='bicep'||cf(b)==='upper'},
+ {name:'Squats & lower body',m:b=>b.type==='sq1'||b.type==='sq2'||cf(b)==='lower'},
+ {name:'Cardio',m:b=>b.type==='cardio'},
+ {name:'Sculpt Series',m:b=>b.type==='sculpt'},
+ {name:'Glutes & Chest',m:b=>b.type==='gc'},
+ {name:'Core',m:b=>b.type==='core'||cf(b)==='core'},
+ {name:'Surrender',m:b=>b.type==='surr'},
+ {name:'Other custom blocks',m:b=>cf(b)==='other'}
+];
+const groupOf=b=>BANKGROUPS.findIndex(g=>g.m(b));
+const typeRank=b=>b.type==='custom'?BUCKETS.length+['upper','lower','core','other'].indexOf(cf(b)):BUCKETS.findIndex(x=>x.id===b.type);
+const blockSecs=b=>BUCKET[b.type]?[b.type]:(FOCUS[b.focus]?.secs||[]);
+const isPose=id=>!!LIB.poses[id];
+const item=id=>LIB.poses[id]||LIB.exercises[id]||{id,name:'(removed item)'};
+const nm=id=>item(id).name;
+const bname=b=>b.name||BUCKET[b.type]?.name||'Block';
+const movable=b=>!(BUCKET[b.type]?.locked||BUCKET[b.type]?.end);
+function walk(steps,fn){for(const s of steps){fn(s);if(s.k==='sides')walk(s.steps,fn);}}
+
+/* ---------- persistence ---------- */
+function saveClass(id,delay=300){
+  const c=docOf(id)||JOURNAL[id];if(!c||!DB)return;
+  c.updatedAt=Date.now();
+  const n=(dirty.get(id)||0)+1;dirty.set(id,n);
+  clearTimeout(timers[id]);
+  timers[id]=setTimeout(()=>{
+    inflight[id]=(inflight[id]||Promise.resolve()).then(async()=>{
+      const c2=docOf(id)||JOURNAL[id];if(!c2)return;
+      const {id:_x,...body}=c2;
+      try{await DB.doc((BANK[id]?'blocks/':JOURNAL[id]?'journal/':'classes/')+id).set(clone(body));}
+      catch(e){toast(e&&e.code==='invalid_argument'?'You can view this plan but not change it.':'Couldn’t save. Check your connection and try again.');}
+      if(dirty.get(id)===n)dirty.delete(id);
+    });
+  },delay);
+}
+let libPending=0,libChain=Promise.resolve();
+function saveLib(){
+  if(!DB)return;
+  libPending++;
+  libChain=libChain.then(async()=>{
+    try{await DB.doc('library/main').set(clone({poses:Object.values(LIB.poses),exercises:Object.values(LIB.exercises)}));}
+    catch(e){toast('Couldn’t save the library. Try again.');}
+    finally{libPending--;}
+  });
+}
+async function deleteClass(id){
+  const coll=BANK[id]?'blocks/':JOURNAL[id]?'journal/':'classes/';
+  delete CLASSES[id];delete BANK[id];delete JOURNAL[id];dirty.delete(id);clearTimeout(timers[id]);
+  try{await DB.doc(coll+id).delete();}catch(e){toast('Couldn’t delete. Try again.');}
+}
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800);}
+
+/* ---------- step text ---------- */
+function lbl(ref,alt,side){return side===2&&alt?`<span class="swap">${esc(nm(alt))}</span>`:esc(nm(ref));}
+function snote(alt,side,edit){return edit&&alt&&side!==2?` <span class="swapnote">· side 2: ${esc(nm(alt))}</span>`:'';}
+function partText(p,side,edit){
+  let t=lbl(p.ref,p.alt,side)+snote(p.alt,side,edit);
+  if(p.with)t+=' + '+lbl(p.with,p.withAlt,side)+snote(p.withAlt,side,edit);
+  return t;
+}
+function hasAlt(p){return !!(p.alt||p.withAlt);}
+function pairHTML(p){return hasAlt(p)?`<span class="pair"><span class="sname">${partText(p,1,false)}</span><span class="sname s2">${partText(p,2,false)}</span></span>`:`<span class="sname">${partText(p,1,false)}</span>`;}
+function modsHTML(s){return (s.mods||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join('');}
+function stepHTML(s,path,edit,side){
+  if(s.k==='sides')return groupHTML(s,path,edit);
+  const both=side==='both';
+  const alt=(s.k==='pose'||s.k==='ex')?hasAlt(s):s.k==='build'?s.parts.some(hasAlt):false;
+  const bodyFor=(sd,ed)=>{
+    let b='';
+    if(s.k==='pose'||s.k==='ex')b=`<span class="ln"><span class="sname">${partText(s,sd,ed)}</span> ${modsHTML(s)}</span>`;
+    else if(s.k==='build'){
+      b=s.parts.length?s.parts.map((p,x)=>`<span class="ln">${x?'<span class="meta">add </span>':''}<span class="sname">${partText(p,sd,ed)}</span> ${modsHTML(p)}</span>`).join('')
++(s.mods?.length?`<span class="ln">${modsHTML(s)}</span>`:'')
+        :'<span class="ln meta">Layered build. Tap to add layers.</span>';
+    }
+    else if(s.k==='flow')b='<span class="ln"><span class="sname">Vinyasa</span> <span class="flowtxt">high plank, low plank, up dog, down dog</span></span>';
+    else if(s.k==='marker')b=`<span class="ln"><em>${esc(s.text)}</em></span>`;
+    if(s.note)b+=`<span class="ln meta">${esc(s.note)}</span>`;
+    return b;
+  };
+  const body=both&&alt?`<span class="pair"><span>${bodyFor(1,false)}</span><span class="s2">${bodyFor(2,false)}</span></span>`
+    :bodyFor(both?1:side,both?false:edit);
+  const inner=`<span class="dot" aria-hidden="true"></span>${body}`;
+  return `<li class="step ${s.k}${edit?' e':''}">${edit?`<button class="srow" data-a="step" data-p="${path}">${inner}</button><span class="handle" data-drag="${path}" aria-hidden="true" title="Drag to reorder">⠿</span>`:`<div class="sbody">${inner}</div>`}</li>`;
+}
+function swapPairs(steps){
+  const out=[];
+  walk(steps,s=>{
+    const ps=s.k==='build'?s.parts:(s.k==='pose'||s.k==='ex')?[s]:[];
+    for(const p of ps){if(p.alt)out.push([p.ref,p.alt]);if(p.with&&p.withAlt)out.push([p.with,p.withAlt]);}
+  });
+  return out;
+}
+function groupHTML(s,path,edit){
+  const sv=sideView[s.id]||'both';
+  const pairs=swapPairs(s.steps);
+  const line=!edit&&sv===1?`<p class="swapline">${pairs.length?'Side 2 swaps: '+pairs.map(([a,b])=>`${esc(nm(a))} → ${esc(nm(b))}`).join('; '):'Side 2 mirrors side 1.'}</p>`:'';
+  return `<li class="gwrap"><div class="group">
+    <div class="ghead"><span class="gtitle">Each side</span>
+      <div class="seg sm" role="group" aria-label="Show side"><button data-a="side" data-g="${s.id}" data-v="both" aria-pressed="${sv==='both'}">Both</button><button data-a="side" data-g="${s.id}" data-v="1" aria-pressed="${sv===1}">Side 1</button><button data-a="side" data-g="${s.id}" data-v="2" aria-pressed="${sv===2}">Side 2</button></div>
+      ${edit?`<button class="iconbtn" data-a="step" data-p="${path}" aria-label="Group options">⋯</button><span class="handle" data-drag="${path}" aria-hidden="true" title="Drag to reorder">⠿</span>`:''}</div>
+    ${sv==='both'&&pairs.length?'<div class="colhead" aria-hidden="true"><span>Side 1</span><span>Side 2</span></div>':''}
+    <ol class="rail" data-c="${path}">${s.steps.map((x,k)=>stepHTML(x,`${path}.${k}`,edit,sv)).join('')}</ol>
+    ${edit?`<button class="addbtn" data-a="add" data-c="${path}">+ Add to each side</button>`:''}
+    ${line}</div></li>`;
+}
+
+/* ---------- views ---------- */
+function render(){
+  const a=$('#app');
+  if(status==='loading'){a.innerHTML='<p class="meta" style="text-align:center;padding-top:38vh">Loading your classes…</p>';return;}
+  if(status==='nodb'){a.innerHTML='<h1>Sculpt Sequencer</h1><p>This browser is blocking on-device storage, so nothing can be saved. Turn off Private Browsing, or open the app from your Home Screen.</p>';return;}
+  if(view==='class'&&!cur())view='home';
+  a.innerHTML=(view==='class'?classHTML():view==='library'?libHTML():view==='bank'?bankHTML():view==='journal'?journalHTML():view==='compare'?compareHTML():homeHTML())+(view!=='class'&&view!=='compare'?navHTML():'');
+}
+function softRender(){if(drag)return;const f=document.activeElement;if(f&&$('#app').contains(f)&&/INPUT|TEXTAREA|SELECT/.test(f.tagName))return;render();}
+function navHTML(){return `<nav class="nav" aria-label="Sections"><button data-a="nav" data-v="home" ${view==='home'?'aria-current="page"':''}>Classes</button><button data-a="nav" data-v="bank" ${view==='bank'?'aria-current="page"':''}>Blocks</button><button data-a="nav" data-v="journal" ${view==='journal'?'aria-current="page"':''}>Journal</button><button data-a="nav" data-v="library" ${view==='library'?'aria-current="page"':''}>Library</button></nav>`;}
+function bankHTML(){
+  const docs=uniqBank(),um=usageMap();
+  const groups=BANKGROUPS.map(g=>[g.name,docs.filter(d=>d.blocks[0]&&g.m(d.blocks[0]))]).filter(([,ds])=>ds.length);
+  return `<div class="homeh"><h1>Blocks</h1><span class="hbtns"><button class="btn ghost" data-a="banknew">New block</button><button class="btn" data-a="buildclass">Build a class</button></span></div>
+  <p class="meta" style="margin-top:-6px">Build single blocks to keep on hand. Swap them into any class from a block’s ⋯ menu.</p>
+  ${groups.length?groups.map(([t,ds])=>`<h4 class="cgroup">${esc(t)}</h4><ul class="clist">${ds.sort((a,b)=>typeRank(a.blocks[0])-typeRank(b.blocks[0])||(b.updatedAt||0)-(a.updatedAt||0)).map(d=>`<li><button class="ccard" data-a="open" data-id="${d.id}">${isDefaultName(d)?'':`<span class="cname">${esc(d.name)}</span>`}<span class="cflow" ${isDefaultName(d)?'style="margin-top:0"':''}><span class="chip">${esc(blockCat(d.blocks[0]))}</span> ${blockPreview(d.blocks[0])}</span><span class="cflow used">${usedIn(d.blocks[0],um)}</span>${(()=>{const b=d.blocks[0];if(b.from){const ls=linkState(b);return `<span class="cflow" style="color:var(--swap);font-weight:600">Poses from Sculpt · ${esc(ls.name)}${ls.changed?' (changed)':''}</span>`;}if(b.type==='sculpt'&&linkedSunBs(b.id).length)return '<span class="cflow" style="color:var(--swap);font-weight:600">Has a linked Sun B</span>';return '';})()}</button><button class="iconbtn" data-a="cmenu" data-id="${d.id}" aria-label="Options for ${esc(d.name)}">⋯</button></li>`).join('')}</ul>`).join('')
+  :'<p class="empty">No saved blocks yet. Tap New block, or save one from any class using its ⋯ menu.</p>'}`;
+}
+
+function planCard(c){return `<li><button class="ccard" data-a="open" data-id="${c.id}"><span class="cname">${esc(c.name)}${c.base?' <span class="chip">Base</span>':''}${c.emma?' <span class="chip emma">From Emma</span>':''}</span>${c.theme?`<span class="cflow">Theme: ${esc(c.theme)}</span>`:''}<span class="cflow">${c.blocks.map(b=>esc(bname(b))).join(' / ')}</span>${lastTaughtLine(c.id)}</button><button class="iconbtn" data-a="cmenu" data-id="${c.id}" aria-label="Options for ${esc(c.name)}">⋯</button></li>`;}
+function homeHTML(){
+  const all=Object.values(CLASSES);
+  const emma=all.filter(c=>c.emma).sort((a,b)=>a.name.localeCompare(b.name));
+  const mine=all.filter(c=>!c.emma).sort((a,b)=>(b.base?1:0)-(a.base?1:0)||(b.updatedAt||0)-(a.updatedAt||0));
+  return `<div class="homeh"><h1>Class plans</h1><span class="hbtns"><button class="btn ghost" data-a="settings" aria-label="Settings, backup and feedback">Settings</button><button class="btn ghost" data-a="cmp-start">Compare</button><button class="btn ghost" data-a="buildclass">Build from blocks</button><button class="btn" data-a="newclass">New from template</button></span></div>
+  ${welcomeHTML()}
+  ${emma.length?`<h4 class="cgroup">From Emma</h4><p class="meta" style="margin:-2px 0 10px">Teach these as they are, or duplicate one to make it your own.</p><ul class="clist">${emma.map(planCard).join('')}</ul>`:''}
+  <h4 class="cgroup">My class plans</h4>
+  ${mine.length?`<ul class="clist">${mine.map(planCard).join('')}</ul>`:'<p class="empty">No class plans yet. Start one from the template.</p>'}`;
+}
+
+function classHTML(){
+  const c=cur(),edit=mode==='edit';
+  const bank=isBankDoc(c);
+  return `<div class="bar"><button class="back" data-a="nav" data-v="${bank?'bank':'home'}">‹ ${bank?'Blocks':'Classes'}</button>
+    ${c.emma?`<button class="btn sm" data-a="c-dup" data-id="${c.id}" data-open="1">Duplicate to edit</button>`:`<div class="seg" role="group" aria-label="Mode"><button data-a="mode" data-v="review" aria-pressed="${!edit}">Review</button><button data-a="mode" data-v="edit" aria-pressed="${edit}">Edit</button></div>`}</div>
+  ${c.emma?'<p class="meta emmanote">From Emma. This plan stays as Emma wrote it. Duplicate it to change anything.</p>':''}
+  ${edit?`<input type="text" class="titlein" data-in="cname" value="${esc(c.name)}" aria-label="${bank?'Block':'Class'} name">`:`<h1>${esc(c.name)}</h1>`}
+  ${bank?`<div class="bankmeta"><span class="meta">Saved block · ${esc(blockCat(c.blocks[0]))}</span>${edit?`<button class="linkbtn" data-a="bmenu" data-i="0">Change category or swap</button>`:''}</div>`:edit?`<label class="themefield"><span class="lbl">Theme or intention</span><textarea data-in="theme" rows="2" placeholder="What do you want students to carry through class?">${esc(c.theme||'')}</textarea></label>
+    <label class="themefield"><span class="lbl">Playlist link</span><input type="url" data-in="playlist" inputmode="url" autocomplete="off" value="${esc(c.playlist||'')}" placeholder="Paste a Spotify playlist link"></label>`
+    :((c.theme||c.playlist)?`<div class="themebox">${c.theme?`<span class="lbl">Theme</span><p>${esc(c.theme)}</p>`:''}${playlistLink(c.playlist)}</div>`:'')}
+  ${!bank&&!edit?startHTML(c):""}
+  <div class="legend"><span><i></i>Pose</span><span><i class="e"></i>Exercise</span>${c.blocks.some(b=>b.steps.some(s=>s.k==='sides'))?'<span><i class="w"></i>Side 2 swap</span>':''}</div>
+  ${c.base&&edit?'<p class="meta" style="margin-top:-6px">This is your base. New classes start from it.</p>':''}
+  ${c.blocks.map((b,i)=>blockHTML(c,b,i,edit)).join('')}
+  ${bank?'':missingHTML(c,edit)}`;
+}
+function blockCat(b){return b.type==='custom'?'Custom · '+(FOCUS[b.focus]||FOCUS.other).name:(BUCKET[b.type]?.name||'Block');}
+function playlistLink(u){
+  u=(u||'').trim();if(!u)return '';
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  let host='';try{host=new URL(u).hostname;}catch(e){return '';}
+  const label=/spotify\.com$/i.test(host)?'Open playlist in Spotify':/music\.apple\.com$/i.test(host)?'Open playlist in Apple Music':'Open playlist';
+  return `<a class="plink" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M6.3 5v6l4.8-3z" fill="var(--bg)"/></svg>${label}</a>`;
+}
+function canMove(c,i,d){const a=c.blocks[i],b=c.blocks[i+d];return !!(a&&b&&movable(a)&&movable(b));}
+function blockHTML(c,b,i,edit){
+  const B=BUCKET[b.type],mv=movable(b)&&!isBankDoc(c);
+  if(isBankDoc(c))return `<section class="block" aria-label="${esc(bname(b))}">${linkLine(c,b,i,edit).replace('class="linkline"','class="linkline" style="margin-left:0"')}
+   <ol class="rail" data-c="${i}">${b.steps.map((s,j)=>stepHTML(s,`${i}.${j}`,edit,null)).join('')}</ol>
+   ${edit?`<button class="addbtn" data-a="add" data-c="${i}">+ Add a step</button>`:(!b.steps.length?'<p class="meta" style="margin-left:32px">Nothing planned yet.</p>':'')}
+  </section>`;
+  return `<section class="block" aria-label="${esc(bname(b))}"><div class="bhead"><span class="bnum">${isBankDoc(c)?'':i+1}</span><h2>${esc(isBankDoc(c)&&b.type==='custom'?'Custom block':bname(b))}</h2>
+   ${edit?`<span class="bctl">${mv?`<button class="iconbtn" data-a="bmove" data-i="${i}" data-d="-1" aria-label="Move ${esc(bname(b))} earlier" ${canMove(c,i,-1)?'':'disabled'}>↑</button><button class="iconbtn" data-a="bmove" data-i="${i}" data-d="1" aria-label="Move ${esc(bname(b))} later" ${canMove(c,i,1)?'':'disabled'}>↓</button>`:''}<button class="iconbtn" data-a="bmenu" data-i="${i}" aria-label="Options for ${esc(bname(b))}">⋯</button></span>`:''}</div>
+   ${B?.intent?`<p class="intent">${esc(B.intent)}</p>`:b.type==='custom'?`<p class="intent">Custom · ${esc((FOCUS[b.focus]||FOCUS.other).name)}</p>`:''}
+   ${linkLine(c,b,i,edit)}
+   <ol class="rail" data-c="${i}">${b.steps.map((s,j)=>stepHTML(s,`${i}.${j}`,edit,null)).join('')}</ol>
+   ${edit?`<button class="addbtn" data-a="add" data-c="${i}">+ Add to ${esc(bname(b))}</button>`:(!b.steps.length?'<p class="meta" style="margin-left:32px">Nothing planned yet.</p>':'')}
+  </section>`;
+}
+function missingHTML(c,edit){
+  const have=new Set(c.blocks.map(b=>b.type));
+  const miss=BUCKETS.filter(b=>!have.has(b.id));
+  if(!edit){const req=miss.filter(b=>!b.optional);return req.length?`<p class="meta">Not in this class: ${req.map(b=>esc(b.name)).join(', ')}.</p>`:'';}
+  return `<section class="addblocks"><h2>Add a block</h2><div class="toggles">${miss.map(b=>`<button class="tog" data-a="addblock" data-t="${b.id}">+ ${esc(b.name)}${b.optional?' (optional)':''}</button>`).join('')}<button class="tog" data-a="addblock" data-t="custom">+ Custom block</button>${Object.keys(CLASSES).some(id=>id!==curId)||Object.keys(BANK).length?'<button class="tog" data-a="addfrom">+ From saved blocks or classes</button>':''}</div></section>`;
+}
+
+/* library view */
+function libHTML(){
+  const np=Object.keys(LIB.poses).length,ne=Object.keys(LIB.exercises).length;
+  return `<div class="homeh"><h1>Library</h1><button class="btn" data-a="libnew">New ${libTab==='poses'?'pose':'exercise'}</button></div>
+  <p class="meta" style="margin-top:-6px">${np} poses and ${ne} exercises. An exercise is suggested anywhere its pose appears in a class.</p>
+  <div class="row"><div class="seg" role="group" aria-label="Library type"><button data-a="libtab" data-v="poses" aria-pressed="${libTab==='poses'}">Poses</button><button data-a="libtab" data-v="exercises" aria-pressed="${libTab==='exercises'}">Exercises</button></div></div>
+  <input type="search" data-in="lq" value="${esc(libQ)}" placeholder="Search ${libTab}" aria-label="Search library">
+  <ul class="llist" id="llist">${libList()}</ul>`;
+}
+function libList(){
+  const q=libQ.trim().toLowerCase();
+  const src=Object.values(libTab==='poses'?LIB.poses:LIB.exercises).filter(x=>!q||x.name.toLowerCase().includes(q)||(x.sk||'').toLowerCase().includes(q)||(x.muscles||[]).join(' ').includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  if(!src.length)return `<li class="empty">Nothing matches “${esc(libQ)}”. Use New to add it.</li>`;
+  return src.map(x=>{
+    const meta=libTab==='poses'
+      ?[x.sk,(x.sections||[]).map(s=>BUCKET[s]?.name).filter(Boolean).join(', ')].filter(Boolean).join(' · ')
+      :['in '+((x.anchors||[]).map(nm).join(', ')||'any pose'),x.weights?'weights':''].filter(Boolean).join(' · ');
+    return `<li><button class="pitem" data-a="libedit" data-id="${x.id}"><span class="k ${libTab==='poses'?'':'e'}"></span><span><span class="ln sname">${esc(x.name)}</span><span class="ln meta">${esc(meta)}</span></span></button></li>`;
+  }).join('');
+}
+
+/* ---------- path helpers ---------- */
+function containerArr(cp){const p=String(cp).split('.').map(Number);const b=cur().blocks[p[0]];return p.length===1?b.steps:b.steps[p[1]].steps;}
+function resolve(path){
+  const p=path.split('.').map(Number),b=cur()?.blocks[p[0]];if(!b)return {};
+  if(p.length===2)return {block:b,arr:b.steps,idx:p[1],step:b.steps[p[1]],cpath:String(p[0])};
+  const g=b.steps[p[1]];if(!g||!g.steps)return {};
+  return {block:b,arr:g.steps,idx:p[2],step:g.steps[p[2]],group:g,cpath:`${p[0]}.${p[1]}`};
+}
+function reId(s){s=clone(s);s.id=uid();if(s.steps)s.steps=s.steps.map(reId);return s;}
+function newBlocksFromBase(){
+  const base=Object.values(CLASSES).find(c=>c.base);
+  if(base)return base.blocks.map(b=>({...reId(b),steps:b.steps.map(reId)}));
+  return BUCKETS.filter(b=>!b.optional).map(b=>({id:uid(),type:b.id,steps:[]}));
+}
+function insertBlock(c,type){
+  const blk={id:uid(),type,steps:[]};if(type==='custom')blk.name='New block';
+  const B=BUCKET[type],order=BUCKETS.map(b=>b.id);
+  let pos;
+  if(B?.end)pos=c.blocks.length;
+  else if(B?.locked){const ix=order.indexOf(type);pos=c.blocks.findIndex(x=>!BUCKET[x.type]?.locked||order.indexOf(x.type)>ix);}
+  else pos=c.blocks.findIndex(x=>BUCKET[x.type]?.end);
+  if(pos<0)pos=c.blocks.length;
+  c.blocks.splice(pos,0,blk);
+  return blk;
+}
+
+/* ---------- sheets ---------- */
+const stack=[];
+function pushSheet(s){stack.push(s);drawSheet(true);}
+function popSheet(){stack.pop();drawSheet(true);}
+function drawSheet(scrollTop){
+  const el=$('#sheet'),sc=$('#scrim');
+  if(!stack.length){el.classList.remove('on');sc.classList.remove('on');setTimeout(()=>{if(!stack.length)el.innerHTML='';},260);return;}
+  const top=stack[stack.length-1];
+  const y=el.scrollTop;
+  el.innerHTML='<div class="grab"></div>'+top.html();
+  el.classList.add('on');sc.classList.add('on');
+  el.scrollTop=scrollTop?0:y;
+  top.after&&top.after(el);
+}
+const topSheet=()=>stack[stack.length-1];
+function head(t,btn='Close'){return `<div class="sheeth"><h3>${esc(t)}</h3><button class="btn sm ghost" data-a="sheetclose">${btn}</button></div>`;}
+function normalizeBuild(path){
+  const r=resolve(path),s=r.step;if(!s||s.k!=='build')return false;
+  if(s.parts.length>1)return false;
+  if(!s.parts.length)r.arr.splice(r.idx,1);
+  else{const e={id:s.id,k:'ex',...s.parts[0]};const m=[...new Set([...(s.parts[0].mods||[]),...(s.mods||[])])].sort((a,b)=>MODS.indexOf(a)-MODS.indexOf(b));if(m.length)e.mods=m;else delete e.mods;if(s.note)e.note=s.note;r.arr[r.idx]=e;}
+  saveClass(curId);return true;
+}
+function liveStep(st){return resolve(st.path).step;}
+function commit(){saveClass(curId);render();drawSheet();}
+
+/* step sheet */
+function openStepSheet(path){pushSheet({type:'step',path,confirm:false,html(){return stepSheetHTML(this);}});}
+function altRow(label,field,value,x){
+  const xs=x!=null?` data-x="${x}"`:'';
+  return `<div class="kv"><span class="grow"><span class="meta">${esc(label)} on side 2</span><br><b class="${value?'swap':''}">${value?esc(nm(value)):'Same as side 1'}</b></span>
+    <button class="linkbtn" data-a="s-alt" data-f="${field}"${xs}>Choose swap</button>${value?`<button class="linkbtn warn" data-a="s-clearalt" data-f="${field}"${xs}>Clear</button>`:''}</div>`;
+}
+function stepSheetHTML(st){
+  const r=resolve(st.path),s=r.step;if(!s)return head('Step')+'<p class="meta">This step was removed.</p>';
+  const inG=!!r.group;
+  let t=s.k==='pose'||s.k==='ex'?nm(s.ref):{build:'Layered build',flow:'Vinyasa',marker:'Marker',sides:'Each side'}[s.k];
+  let h=head(t,'Done');
+  h+=`<p class="meta">${s.k==='pose'?'Pose':s.k==='ex'?'Exercise':''}${s.k==='pose'||s.k==='ex'?' in ':'In '}${esc(bname(r.block))}${inG?', each side':''}</p>`;
+  const canLayer=s.k==='ex'||s.k==='build';
+  h+=`<div class="${canLayer?'twobtn':''}" style="margin:8px 0 4px"><button class="btn ${canLayer?'':'full'}" data-a="s-addafter">+ Add after ${s.k==='pose'||s.k==='ex'?esc(nm(s.ref)):'this'}</button>${canLayer?'<button class="btn" data-a="s-layer">+ Add a layer</button>':''}</div>`;
+  if(!inG&&s.k!=='sides')h+=`<button class="btn ghost full" data-a="g-start" style="margin:8px 0 4px">Make an each-side group starting here</button>`;
+  if(s.k==='pose'||s.k==='ex'){
+    h+=`<div class="row"><button class="btn ghost" data-a="s-replace">Replace ${s.k==='pose'?'pose':'exercise'}</button>${s.k==='ex'?`<button class="btn ghost" data-a="s-with">${s.with?'Change pairing':'Pair with another move'}</button>`:''}</div>`;
+    if(s.with)h+=`<div class="kv"><span class="grow"><span class="meta">Paired with</span><br><b>${esc(nm(s.with))}</b></span><button class="linkbtn warn" data-a="s-unwith">Remove pairing</button></div>`;
+    if(inG){h+=altRow(nm(s.ref),'alt',s.alt);if(s.with)h+=altRow(nm(s.with),'withAlt',s.withAlt);}
+  }
+  if(s.k==='build'){
+    s.parts.forEach((p,x)=>{
+      const po=st.openPart===x;
+      h+=`<div class="kv"><span class="grow"><span class="meta">${x?'Add':'Start with'}</span><br><b>${esc(nm(p.ref))}${p.with?' + '+esc(nm(p.with)):''}</b> ${modsHTML(p)}</span>
+        <button class="linkbtn" data-a="b-cues" data-x="${x}" aria-expanded="${po}">Cues${p.mods?.length?' ('+p.mods.length+')':''}</button><button class="linkbtn" data-a="b-with" data-x="${x}">${p.with?'Change pair':'Pair'}</button>${p.with?`<button class="linkbtn warn" data-a="b-unwith" data-x="${x}">Unpair</button>`:''}<button class="linkbtn warn" data-a="b-rm" data-x="${x}">Remove</button></div>`;
+      if(po)h+=`<div class="toggles" style="padding:8px 0 10px">${modList(p.mods).map(m=>`<button class="tog" data-a="b-mod" data-x="${x}" data-v="${esc(m)}" aria-pressed="${(p.mods||[]).includes(m)}">${esc(m)}</button>`).join('')}</div>`;
+      if(inG){h+=altRow(nm(p.ref),'alt',p.alt,x);if(p.with)h+=altRow(nm(p.with),'withAlt',p.withAlt,x);}
+    });
+  }
+  if(s.k==='marker')h+=`<label class="field"><span class="lbl">Text</span><input type="text" data-in="s-text" value="${esc(s.text)}"></label>`;
+  if(s.k==='sides'){
+    h+=`<p class="meta">Everything in this group is taught on side 1, then repeated on side 2 with your swaps.</p>
+    <div class="row"><button class="btn ghost" data-a="s-ungroup">Ungroup steps</button></div>`;
+  }
+  if(s.k==='pose'||s.k==='ex'||s.k==='build')h+=`<div class="field"><span class="lbl">${s.k==='build'?'Cues for the whole build':'Cues and tempo'}</span><div class="toggles">${modList(s.mods).map(m=>`<button class="tog" data-a="s-mod" data-v="${esc(m)}" aria-pressed="${(s.mods||[]).includes(m)}">${esc(m)}</button>`).join('')}</div></div>`;
+  if(s.k!=='marker'&&s.k!=='sides')h+=`<label class="field"><span class="lbl">Note</span><input type="text" data-in="s-note" value="${esc(s.note||'')}" placeholder="Cue, count or reminder"></label>`;
+  h+=`<div class="row"><button class="btn ghost" data-a="s-move" data-d="-1" ${r.idx>0?'':'disabled'}>Move up</button><button class="btn ghost" data-a="s-move" data-d="1" ${r.idx<r.arr.length-1?'':'disabled'}>Move down</button><button class="btn ghost" data-a="s-dup">Duplicate</button>
+     <button class="btn danger" data-a="s-del">${st.confirm?'Tap again to delete':s.k==='sides'?'Delete group':'Delete'}</button></div>`;
+  return h;
+}
+
+/* picker */
+function openPicker(o){
+  const st={type:'picker',o,q:'',tab:o.tab||(o.cpath?'sugg':(o.only||'poses')),added:[]};
+  st.html=()=>{
+    const tabs=[];
+    if(o.cpath)tabs.push(['sugg','Suggested']);
+    if(o.only!=='exercises')tabs.push(['poses','Poses']);
+    if(o.only!=='poses')tabs.push(['exercises','Exercises']);
+    if(o.mode==='add')tabs.push(['struct','Structure']);
+    return head(o.title||'Add',o.mode==='add'?'Done':'Cancel')+
+      `<input type="search" data-in="pq" value="${esc(st.q)}" placeholder="Search ${o.only||'poses and exercises'}" aria-label="Search">
+      <div class="tabs"><div class="seg" role="group" aria-label="Browse">${tabs.map(([k,l])=>`<button data-a="ptab" data-v="${k}" aria-pressed="${st.tab===k}">${l}</button>`).join('')}</div></div>
+      ${o.mode==='add'?`<p class="added" id="padded">${st.added.length?'Added '+st.added.map(esc).join(', '):''}</p>`:''}
+      <div class="plist" id="plist">${pickerList(st)}</div>`;
+  };
+  pushSheet(st);
+}
+function itemsHTML(ids){
+  return ids.map(id=>{const x=item(id),p=isPose(id);return `<button class="pitem" data-a="pick" data-id="${id}"><span class="k ${p?'':'e'}"></span><span>${esc(x.name)}${!p&&x.weights?' <span class="meta">· weights</span>':''}</span></button>`;}).join('');
+}
+function allowFn(o){return id=>!o.only||(o.only==='poses'?isPose(id):!isPose(id));}
+function suggestions(o){
+  const allow=allowFn(o),G=[];
+  if(o.similar){
+    const base=item(o.similar);
+    const pool=isPose(o.similar)?Object.values(LIB.poses).filter(x=>overlap(x.sections,base.sections))
+      :Object.values(LIB.exercises).filter(x=>overlap(x.anchors,base.anchors)||overlap(x.muscles,base.muscles));
+    G.push({t:'Similar to '+base.name,ids:pool.filter(x=>x.id!==base.id).map(x=>x.id)});
+  }
+  if(o.cpath&&cur()){
+    const bi=+o.cpath.split('.')[0],c=cur(),block=c.blocks[bi],arr=containerArr(o.cpath);
+    const posesIn=[];walk(block.steps,s=>{if(s.k==='pose'){posesIn.push(s.ref);if(s.alt)posesIn.push(s.alt);}});
+    const last=posePrior(o.cpath,o.at);
+    if(last&&LIB.poses[last])G.push({t:'Flows from '+nm(last),ids:(LIB.poses[last].next||[]).filter(isPose)});
+    const anchors=[...new Set([last,...posesIn.slice().reverse()].filter(Boolean))].slice(0,5);
+    for(const a of anchors)G.push({t:'Done in '+nm(a),ids:Object.values(LIB.exercises).filter(e=>(e.anchors||[]).includes(a)).map(e=>e.id)});
+    const secs=blockSecs(block);if(secs.length)G.push({t:'Common in '+(BUCKET[block.type]?bname(block):(FOCUS[block.focus]||FOCUS.other).name),ids:[...Object.values(LIB.poses),...Object.values(LIB.exercises)].filter(x=>overlap(x.sections,secs)).map(x=>x.id)});
+  }
+  const seen=new Set();
+  return G.map(g=>({t:g.t,ids:g.ids.filter(id=>allow(id)&&!seen.has(id)&&seen.add(id))})).filter(g=>g.ids.length);
+}
+function pickerList(st){
+  const o=st.o,allow=allowFn(o),q=st.q.trim().toLowerCase();
+  if(q){
+    const hits=[...Object.values(LIB.poses),...Object.values(LIB.exercises)].filter(x=>allow(x.id)&&(x.name.toLowerCase().includes(q)||(x.sk||'').toLowerCase().includes(q)))
+      .sort((a,b)=>(b.name.toLowerCase().startsWith(q)-a.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name)).slice(0,60).map(x=>x.id);
+    const kinds=o.only?[o.only]:['poses','exercises'];
+    const exact=hits.some(id=>nm(id).toLowerCase()===q);
+    const create=exact?'':`<div class="newbox"><p class="meta">${hits.length?'Not the one you want?':`Nothing called “${esc(st.q.trim())}” yet.`} Add it to your library:</p>
+      <div class="newrow">${kinds.map(k=>`<button class="btn sm" data-a="pnew" data-k="${k}">+ New ${k==='poses'?'pose':'exercise'}</button>`).join('')}</div></div>`;
+    return create+(hits.length?itemsHTML(hits):'');
+  }
+  if(st.tab==='sugg'){const g=suggestions(o);return g.length?g.map(x=>`<h4>${esc(x.t)}</h4>${itemsHTML(x.ids)}`).join(''):'<p class="meta">No suggestions yet. Browse Poses or Exercises, or search.</p>';}
+  if(st.tab==='struct'){
+    const inG=String(o.cpath).includes('.');
+    const rows=[['flow','Vinyasa','High plank, low plank, up dog, down dog'],['build','Layered build','Teach A, then add B'],['intention','Set intention marker',''],['weights','Weights down marker',''],['note','Custom marker','']];
+    if(!inG)rows.push(['sides','Each-side group','Teach on side 1, mirror on side 2 with swaps']);
+    return rows.map(([v,t,d])=>`<button class="pitem" data-a="pstruct" data-v="${v}"><span class="k s"></span><span><span class="ln sname">${t}</span>${d?`<span class="ln meta">${d}</span>`:''}</span></button>`).join('');
+  }
+  const src=st.tab==='poses'?LIB.poses:LIB.exercises;
+  const all=Object.values(src).filter(x=>allow(x.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  const rec=recommendedIds(o,all);
+  if(!rec.length)return itemsHTML(all.map(x=>x.id));
+  const bl=cur().blocks[+o.cpath.split('.')[0]];
+  return `<h4>Recommended for ${esc(bname(bl))}</h4>${itemsHTML(rec)}<h4>All ${st.tab}</h4>${itemsHTML(all.filter(x=>!rec.includes(x.id)).map(x=>x.id))}`;
+}
+function recommendedIds(o,list){
+  if(!o.cpath||!cur())return [];
+  const block=cur().blocks[+o.cpath.split('.')[0]];if(!block)return [];
+  const posesIn=new Set();walk(block.steps,s=>{if(s.k==='pose')posesIn.add(s.ref);});
+  const secs=blockSecs(block);
+  const score=x=>(overlap(x.sections,secs)?2:0)+(overlap(x.anchors,[...posesIn])?1:0);
+  return list.filter(x=>score(x)>0).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name)).map(x=>x.id);
+}
+function addToContainer(cp,step,at){const arr=containerArr(cp);if(at==null||at>arr.length)arr.push(step);else arr.splice(at,0,step);saveClass(curId);render();}
+function posePrior(cpath,at){
+  const arr=containerArr(cpath),end=at==null?arr.length:at;let last=null;
+  for(let k=0;k<end;k++)if(arr[k].k==='pose')last=arr[k].ref;
+  if(last)return last;
+  const p=String(cpath).split('.').map(Number),c=cur();
+  if(p.length===2){const bs=c.blocks[p[0]].steps;for(let k=0;k<p[1];k++)if(bs[k].k==='pose')last=bs[k].ref;if(last)return last;}
+  for(let k=p[0]-1;k>=0&&!last;k--)walk(c.blocks[k].steps,s=>{if(s.k==='pose')last=s.ref;});
+  return last;
+}
+function learn(cpath,at,id){
+  const b=cur().blocks[+String(cpath).split('.')[0]],x=LIB.poses[id]||LIB.exercises[id];if(!x)return '';
+  let changed=false,msg='';
+  if(BUCKET[b.type]&&!(x.sections||[]).includes(b.type)){(x.sections=x.sections||[]).push(b.type);changed=true;}
+  const prev=posePrior(cpath,at);
+  if(prev&&prev!==id&&LIB.poses[prev]){
+    if(isPose(id)){const lp=LIB.poses[prev];if(!(lp.next||[]).includes(id)){(lp.next=lp.next||[]).push(id);changed=true;msg=`linked after ${lp.name}`;}}
+    else if(!(x.anchors||[]).includes(prev)){(x.anchors=x.anchors||[]).push(prev);changed=true;msg=`linked to ${nm(prev)}`;}
+  }
+  if(changed)saveLib();
+  return msg;
+}
+
+/* library edit sheet */
+function openLibEdit(kind,id){
+  const src=kind==='poses'?LIB.poses:LIB.exercises;
+  const draft=id?clone(src[id]):(kind==='poses'?{id:'',name:'',sk:'',sections:[],next:[]}:{id:'',name:'',weights:false,muscles:[],anchors:[],sections:[]});
+  pushSheet({type:'lib',kind,draft,isNew:!id,confirm:false,html(){return libSheetHTML(this);}});
+}
+function chipsList(ids,rm){return ids.length?`<div class="toggles">${ids.map((i,x)=>`<button class="tog" data-a="${rm}" data-x="${x}" aria-label="Remove ${esc(nm(i))}">${esc(nm(i))} ✕</button>`).join('')}</div>`:'<p class="meta">None yet.</p>';}
+function libSheetHTML(st){
+  const d=st.draft,P=st.kind==='poses';
+  let h=head(st.isNew?(P?'New pose':'New exercise'):d.name||'Untitled','Cancel');
+  h+=`<label class="field"><span class="lbl">Name</span><input type="text" data-in="d-name" value="${esc(d.name)}" placeholder="${P?'e.g. Bird Dog':'e.g. Upright Row'}"></label>`;
+  if(P)h+=`<label class="field"><span class="lbl">Sanskrit (optional)</span><input type="text" data-in="d-sk" value="${esc(d.sk||'')}"></label>`;
+  else h+=`<div class="field"><span class="lbl">Equipment</span><div class="toggles"><button class="tog" data-a="d-w" aria-pressed="${!!d.weights}">Uses weights</button></div></div>
+    <label class="field"><span class="lbl">Muscles, comma separated</span><input type="text" data-in="d-mus" value="${esc((d.muscles||[]).join(', '))}"></label>`;
+  h+=`<div class="field"><span class="lbl">Suggest in these blocks</span><div class="toggles">${BUCKETS.map(b=>`<button class="tog" data-a="d-sec" data-v="${b.id}" aria-pressed="${(d.sections||[]).includes(b.id)}">${esc(b.name)}</button>`).join('')}</div></div>`;
+  if(P){
+    h+=`<div class="field"><span class="lbl">Flows into</span>${chipsList(d.next||[],'d-rmnext')}<button class="linkbtn" data-a="d-addnext">+ Add pose</button></div>`;
+    if(d.id){const exs=Object.values(LIB.exercises).filter(e=>(e.anchors||[]).includes(d.id));h+=`<div class="field"><span class="lbl">Exercises done in this pose</span><p class="meta">${exs.length?exs.map(e=>esc(e.name)).join(', '):'None yet. Link one from an exercise.'}</p></div>`;}
+  }else h+=`<div class="field"><span class="lbl">Done in these poses</span>${chipsList(d.anchors||[],'d-rmanchor')}<button class="linkbtn" data-a="d-addanchor">+ Add pose</button></div>`;
+  h+=`<div class="row"><button class="btn" data-a="d-save">Save</button>${st.isNew?'':`<button class="btn danger" data-a="d-del">${st.confirm?'Tap again to delete':'Delete'}</button>`}</div>`;
+  return h;
+}
+function usageCount(id){let n=0;for(const c of Object.values(CLASSES))for(const b of c.blocks)walk(b.steps,s=>{const ps=s.k==='build'?s.parts:[s];for(const p of ps)if([p.ref,p.alt,p.with,p.withAlt].includes(id))n++;});return n;}
+
+/* ---------- actions ---------- */
+const ACT={
+  nav(d){stack.length=0;drawSheet();view=d.v;render();scrollTo(0,0);},
+  open(d){backView=view==='bank'?'bank':'home';curId=d.id;view='class';mode='review';render();scrollTo(0,0);},
+  mode(d){if(cur()?.emma&&d.v==='edit')return;mode=d.v;render();},
+  side(d){sideView[d.g]=d.v==='both'?'both':+d.v;render();},
+  banknew(){
+    pushSheet({type:'banknew',html(){return head('New block','Cancel')+`<p class="meta">Pick a category. You can swap this block into any class later.</p>
+      <h4 class="cgroup">Standard blocks</h4><div class="toggles">${BUCKETS.map(b=>`<button class="tog" data-a="bank-create" data-t="${b.id}">${esc(b.name)}</button>`).join('')}</div>
+      <h4 class="cgroup">Custom blocks</h4><div class="toggles">${Object.entries(FOCUS).map(([k,f])=>`<button class="tog" data-a="bank-create" data-t="custom" data-f="${k}">${f.name}</button>`).join('')}</div>`;}});
+  },
+  'bank-create'(d){
+    const id=uid(),blk={id:uid(),type:d.t,steps:[]};
+    let name='New '+(BUCKET[d.t]?.name||'custom block');
+    if(d.t==='custom'){blk.focus=d.f;name='New '+FOCUS[d.f].name.toLowerCase()+' block';blk.name=name;}
+    BANK[id]={id,kind:'block',name,blocks:[blk],updatedAt:Date.now()};saveClass(id,0);
+    stack.length=0;drawSheet();backView='bank';curId=id;view='class';mode='edit';render();scrollTo(0,0);
+  },
+  newclass(){const id=uid();CLASSES[id]={id,name:'New class',base:false,blocks:newBlocksFromBase(),updatedAt:Date.now()};saveClass(id,0);curId=id;view='class';mode='edit';render();scrollTo(0,0);},
+  cmenu(d){
+    const c=docOf(d.id);
+    pushSheet({type:'cmenu',confirm:false,html(){return head(docLabel(c))+(!isBankDoc(c)?`<button class="btn full" data-a="cmp-start" data-id="${d.id}" style="margin-bottom:4px">Compare with another class</button>`:'')+(isBankDoc(c)?`<button class="btn full" data-a="buildclass" data-id="${d.id}" style="margin-bottom:4px">Start a new class with this block</button>`:'')+`<div class="row"><button class="btn ghost" data-a="c-dup" data-id="${d.id}">Duplicate</button>${c.emma?'':`<button class="btn danger" data-a="c-del" data-id="${d.id}">`}${c.emma?'':`${this.confirm?'Tap again to delete':isBankDoc(c)?'Delete block':'Delete class'}</button>`}</div>${c.emma?'<p class="meta">Plans from Emma can’t be deleted or changed. Duplicate one to make your own version.</p>':''}${c.base?'<p class="meta">This is your base. Deleting it means new classes start from empty blocks.</p>':''}`;}});
+  },
+  'c-dup'(d){const c=docOf(d.id),id=uid(),copy={id,name:(c.emma?'My ':'Copy of ')+c.name,updatedAt:Date.now(),blocks:c.blocks.map(b=>({...reId(b),steps:b.steps.map(reId)}))};
+    if(!isBankDoc(c)){if(c.theme)copy.theme=c.theme;if(c.playlist)copy.playlist=c.playlist;}
+    if(isBankDoc(c)){copy.kind='block';if(copy.blocks[0].type==='custom')copy.blocks[0].name=copy.name;BANK[id]=copy;}else{copy.base=false;CLASSES[id]=copy;}saveClass(id,0);stack.length=0;drawSheet();if(d.open){curId=id;view='class';mode='edit';render();scrollTo(0,0);toast('Your copy is ready to edit');}else{render();toast('Duplicated');}},
+  'c-del'(d){const st=topSheet();if(!st.confirm){st.confirm=true;drawSheet();return;}deleteClass(d.id);stack.length=0;drawSheet();render();toast('Deleted');},
+  bmove(d){const c=cur(),i=+d.i,j=i+ +d.d;if(!canMove(c,i,+d.d))return;[c.blocks[i],c.blocks[j]]=[c.blocks[j],c.blocks[i]];saveClass(curId);render();},
+  bmenu(d){
+    const i=+d.i;
+    pushSheet({type:'bmenu',i,confirm:false,html(){const b=cur().blocks[this.i];if(!b)return head('Block');
+      const src=sourcesFor(b),bank=isBankDoc(cur());
+      return head(bank?cur().name:bname(b),'Done')+
+      (bank?`<div class="field"><span class="lbl">Category</span><div class="toggles">${BUCKETS.map(x=>`<button class="tog" data-a="b-type" data-t="${x.id}" aria-pressed="${b.type===x.id}">${esc(x.name)}</button>`).join('')}</div>
+        <span class="lbl" style="margin-top:10px">Custom</span><div class="toggles">${Object.entries(FOCUS).map(([k,f])=>`<button class="tog" data-a="b-type" data-t="custom" data-f="${k}" aria-pressed="${b.type==='custom'&&(b.focus||'other')===k}">${f.name}</button>`).join('')}</div></div>`:'')+
+      (b.type==='custom'&&!bank?`<label class="field"><span class="lbl">Block name</span><input type="text" data-in="bname" value="${esc(bname(b))}"></label>`+
+        `<div class="field"><span class="lbl">Category</span><div class="toggles">${Object.entries(FOCUS).map(([k,f])=>`<button class="tog" data-a="b-focus" data-v="${k}" aria-pressed="${(b.focus||'other')===k}">${f.name}</button>`).join('')}</div></div>`:'')+
+      (b.type==='sculpt'?`<button class="btn full" data-a="b-mksunb" style="margin-bottom:4px">Make a Sun B from these poses</button>`:'')+
+      ((b.type==='sunB'||b.type==='sunBp')&&b.from&&!linkState(b).gone?`<button class="btn ghost full" data-a="b-refresh" data-i="${this.i}">Compare with its Sculpt</button>`:'')+
+      (bank?'':`<button class="btn ghost full" data-a="b-save">Save to Blocks for later</button>`)+
+      `<h4 class="cgroup">Replace with a saved version</h4>`+
+      (src.length?src.map(({c,x})=>`<div class="src"><div class="srch"><span class="srct">${srcTitle(c,x)}</span><button class="btn sm" data-a="b-usefrom" data-cid="${c.id}" data-bid="${x.id}">Use this</button></div><p>${blockPreview(x)}</p></div>`).join('')
+        :`<p class="meta">No other ${b.type==='custom'?'custom':esc(bname(b))} blocks saved yet.</p>`)+
+      (bank?'':`<div class="row" style="margin-top:18px"><button class="btn danger" data-a="b-del">${this.confirm?'Tap again to remove':'Remove block'}</button></div>`);}});
+  },
+  'b-type'(d){
+    const st=topSheet(),c=cur(),b=c.blocks[st.i];if(!b)return;
+    if(d.t==='custom'){if(b.type!=='custom'){b.type='custom';b.name=c.name;}b.focus=d.f||'other';}
+    else{b.type=d.t;delete b.focus;delete b.name;}
+    commit();toast('Category: '+blockCat(b));
+  },
+  'b-focus'(d){const st=topSheet();cur().blocks[st.i].focus=d.v;commit();},
+  'b-save'(){
+    const st=topSheet(),c=cur(),b=c.blocks[st.i],id=uid();
+    const blk={...reId(b),steps:b.steps.map(reId)};
+    const name=b.type==='custom'?bname(b):`${bname(b)} from ${c.name}`;
+    if(b.type==='custom')blk.name=name;
+    BANK[id]={id,kind:'block',name,blocks:[blk],updatedAt:Date.now()};saveClass(id,0);
+    toast('Saved to Blocks');
+  },
+  'b-mksunb'(){
+    const st=topSheet(),c=cur(),b=c.blocks[st.i];if(!b)return;
+    const steps=derivePoses(b.steps),from={doc:c.id,block:b.id,name:sourceLabel(c),skel:skelSig(b)};
+    const bank=isBankDoc(c),sunI=c.blocks.findIndex(x=>x.type==='sunB');
+    pushSheet({type:'mksunb',html(){
+      return head('Sun B from these poses','Cancel')+`<p class="meta">Exercises, layers and markers are left out. Repeated poses are merged.</p>
+        <div class="src"><p style="margin:0">${blockPreview({steps})}</p></div>
+        ${bank?'':`<button class="btn full" data-a="mk-apply" data-w="class">${sunI>=0?'Replace this class’s Sun B':'Add as this class’s Sun B'}</button>`}
+        <button class="btn ${bank?'':'ghost'} full" data-a="mk-apply" data-w="bank">Save to Blocks</button>`;
+    },steps,from,ci:st.i});
+  },
+  'mk-apply'(d){
+    const st=topSheet(),c=cur();
+    if(d.w==='bank'){
+      const id=uid();BANK[id]={id,kind:'block',name:'Sun B',blocks:[{id:uid(),type:'sunB',steps:clone(st.steps),from:clone(st.from)}],updatedAt:Date.now()};saveClass(id,0);
+      stack.length=0;drawSheet();render();toast('Sun B saved to Blocks');return;
+    }
+    let blk=c.blocks.find(x=>x.type==='sunB');const prev=blk?clone(blk):null;
+    if(!blk)blk=insertBlock(c,'sunB');
+    blk.steps=clone(st.steps);blk.from=clone(st.from);delete blk.name;
+    saveClass(curId);stack.length=0;drawSheet();render();
+    showUndo(prev?'Sun B replaced with Sculpt poses':'Sun B added from Sculpt poses',()=>{const cc=cur();const i=cc.blocks.findIndex(x=>x.id===blk.id);if(i<0)return;if(prev)cc.blocks[i]=prev;else cc.blocks.splice(i,1);saveClass(curId);render();});
+  },
+  'b-refresh'(d){
+    const i=d.i!=null?+d.i:topSheet().i,c=cur(),b=c.blocks[i],ls=linkState(b);if(!ls||ls.gone)return;
+    const fresh=derivePoses(ls.src.b.steps);
+    pushSheet({type:'refresh',i,html(){
+      return head('Compare with Sculpt','Close')+`<p class="meta">From ${esc(ls.name)}. ${ls.changed?'The Sculpt’s poses have changed since this Sun B was made.':'The Sculpt’s poses haven’t changed.'}</p>
+        <h4 class="cgroup">This Sun B now</h4><div class="src"><p style="margin:0">${blockPreview(b)}</p></div>
+        <h4 class="cgroup">Sculpt poses now</h4><div class="src"><p style="margin:0">${blockPreview({steps:fresh})}</p></div>
+        <button class="btn full" data-a="rf-apply" data-i="${i}">Refresh Sun B from Sculpt</button>
+        <p class="meta">This replaces the Sun B’s steps, including any edits you made to it. You can undo right after.</p>
+        ${ls.changed?`<button class="btn ghost full" data-a="rf-keep" data-i="${i}">Keep my Sun B and dismiss</button>`:''}`;
+    }});
+  },
+  'rf-apply'(d){
+    const c=cur(),b=c.blocks[+d.i],ls=linkState(b);if(!ls||ls.gone)return;const prev=clone(b);
+    b.steps=derivePoses(ls.src.b.steps);b.from.skel=skelSig(ls.src.b);b.from.name=ls.name;
+    saveClass(curId);stack.length=0;drawSheet();render();
+    showUndo('Sun B refreshed from Sculpt',()=>{const cc=cur();const j=cc.blocks.findIndex(x=>x.id===prev.id);if(j>=0){cc.blocks[j]=prev;saveClass(curId);render();}});
+  },
+  'rf-keep'(d){const c=cur(),b=c.blocks[+d.i],ls=linkState(b);if(!ls||ls.gone)return;b.from.skel=skelSig(ls.src.b);saveClass(curId);stack.length=0;drawSheet();render();toast('Kept your Sun B');},
+  'b-resetname'(){const st=topSheet();delete cur().blocks[st.i].name;commit();},
+  'b-del'(){const st=topSheet();if(!st.confirm){st.confirm=true;drawSheet();return;}cur().blocks.splice(st.i,1);saveClass(curId);stack.length=0;drawSheet();render();},
+  addblock(d){const c=cur(),blk=insertBlock(c,d.t);if(d.t==='custom')blk.focus='other';saveClass(curId);render();if(d.t==='custom')ACT.bmenu({i:c.blocks.indexOf(blk)});else toast('Added '+(BUCKET[d.t]?.name||'block'));},
+  add(d){const c=cur(),bi=+String(d.c).split('.')[0];openPicker({mode:'add',cpath:String(d.c),title:'Add to '+(String(d.c).includes('.')?'each side':bname(c.blocks[bi]))});},
+  step(d){openStepSheet(d.p);},
+  sheetclose(){const t=stack.pop();if(t&&t.type==='step')normalizeBuild(t.path);drawSheet(true);render();},
+  ptab(d){topSheet().tab=d.v;drawSheet(true);},
+  pick(d){
+    const st=topSheet(),o=st.o;
+    if(o.mode==='add'){
+      const msg=learn(o.cpath,o.at,d.id);
+      addToContainer(o.cpath,{id:uid(),k:isPose(d.id)?'pose':'ex',ref:d.id},o.at);
+      if(o.at!=null)o.at++;
+      st.added.push(nm(d.id)+(msg?` (${msg})`:''));
+      const pa=$('#padded');if(pa)pa.textContent='Added '+st.added.join(', ');
+    }
+    else{stack.pop();o.onPick(d.id);}
+  },
+  pnew(d){
+    const st=topSheet(),o=st.o,name=st.q.trim();if(!name)return;
+    const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+uid().slice(0,4);
+    if(d.k==='poses')LIB.poses[id]={id,name,sk:'',sections:[],next:[]};
+    else LIB.exercises[id]={id,name,weights:false,muscles:[],anchors:[],sections:[]};
+    saveLib();toast('Added to your library');
+    st.q='';ACT.pick({id});if(o.mode==='add')drawSheet();
+  },
+  pstruct(d){
+    const st=topSheet(),cp=st.o.cpath;
+    const map={flow:{k:'flow'},build:{k:'build',parts:[]},intention:{k:'marker',text:'Set intention'},weights:{k:'marker',text:'Weights down'},note:{k:'marker',text:'Note'},sides:{k:'sides',steps:[]}};
+    const s={id:uid(),...clone(map[d.v])};
+    const at=st.o.at;addToContainer(cp,s,at);if(at!=null)st.o.at++;
+    if(d.v==='build'||d.v==='note'){stack.pop();openStepSheet(`${cp}.${at!=null?at:containerArr(cp).length-1}`);if(d.v==='build')ACT['b-add']();}
+    else{st.added.push({flow:'Vinyasa',intention:'Set intention',weights:'Weights down',sides:'Each-side group'}[d.v]);const pa=$('#padded');if(pa)pa.textContent='Added '+st.added.join(', ');}
+  },
+  /* step sheet actions */
+  'g-start'(){
+    const st=topSheet(),r=resolve(st.path);if(!r.step||r.group)return;
+    const bi=+r.cpath,start=r.idx;
+    pushSheet({type:'gpick',html(){
+      const steps=cur().blocks[bi].steps;const rows=[];
+      for(let k=start;k<steps.length;k++){if(steps[k].k==='sides')break;rows.push(k);}
+      return head('Group from '+stepLabel(steps[start])+' to…','Cancel')+
+        `<p class="meta">Tap the last step to include. Everything from ${esc(stepLabel(steps[start]))} through that step becomes one each-side group.</p>`+
+        rows.map(k=>`<button class="pitem" data-a="g-end" data-b="${bi}" data-s="${start}" data-e="${k}"><span class="k ${steps[k].k==='pose'?'':'e'}"></span><span><span class="ln sname">${esc(previewLabel(steps[k]))}</span>${k===start?'<span class="ln meta">Just this step</span>':`<span class="ln meta">${k-start+1} steps</span>`}</span></button>`).join('')+
+        (rows.length<steps.length-start?'<p class="meta">Stops before the next each-side group, since groups can’t go inside each other.</p>':'');
+    }});
+  },
+  'g-end'(d){
+    const bi=+d.b,s0=+d.s,e0=+d.e,c=cur(),steps=c.blocks[bi].steps;
+    const prev=clone(steps);
+    const grp={id:uid(),k:'sides',steps:steps.slice(s0,e0+1)};
+    steps.splice(s0,e0-s0+1,grp);
+    saveClass(curId);stack.length=0;drawSheet();render();
+    showUndo(`Grouped ${grp.steps.length} step${grp.steps.length>1?'s':''} into each side`,()=>{const cc=cur();if(!cc)return;cc.blocks[bi].steps=prev;saveClass(curId);render();});
+  },
+  's-layer'(){
+    const st=topSheet(),r=resolve(st.path),s=r.step;if(!s)return;
+    if(s.k==='ex'){
+      const part={ref:s.ref};for(const k of ['with','alt','withAlt'])if(s[k])part[k]=s[k];if(s.mods?.length)part.mods=s.mods;
+      const b={id:s.id,k:'build',parts:[part]};if(s.note)b.note=s.note;
+      r.arr[r.idx]=b;saveClass(curId);render();drawSheet();
+    }
+    ACT['b-add']();
+  },
+  's-addafter'(){const st=topSheet(),r=resolve(st.path);if(!r.step)return;stack.pop();drawSheet();
+    openPicker({mode:'add',cpath:r.cpath,at:r.idx+1,title:'Add after '+(r.step.k==='pose'||r.step.k==='ex'?nm(r.step.ref):'this')});},
+  's-replace'(){const st=topSheet(),r=resolve(st.path),s=r.step;openPicker({mode:'pick',only:s.k==='pose'?'poses':'exercises',cpath:r.cpath,similar:s.ref,title:'Replace '+nm(s.ref),onPick:id=>{const t=liveStep(st);if(t){t.ref=id;commit();}}});},
+  's-with'(){const st=topSheet(),r=resolve(st.path),s=r.step;openPicker({mode:'pick',only:'exercises',cpath:r.cpath,title:'Pair with '+nm(s.ref),onPick:id=>{const t=liveStep(st);if(t){t.with=id;commit();}}});},
+  's-unwith'(){const s=resolve(topSheet().path).step;delete s.with;delete s.withAlt;commit();},
+  's-alt'(d){const st=topSheet(),r=resolve(st.path),tgt=d.x!=null?r.step.parts[+d.x]:r.step,base=d.f==='alt'?tgt.ref:tgt.with;
+    openPicker({mode:'pick',only:isPose(base)?'poses':'exercises',cpath:r.cpath,similar:base,tab:'sugg',title:'Side 2 swap for '+nm(base),onPick:id=>{const s=liveStep(st);const t=s&&(d.x!=null?s.parts?.[+d.x]:s);if(t){t[d.f]=id;commit();}}});},
+  's-clearalt'(d){const r=resolve(topSheet().path),tgt=d.x!=null?r.step.parts[+d.x]:r.step;delete tgt[d.f];commit();},
+  's-mod'(d){const s=resolve(topSheet().path).step;s.mods=s.mods||[];const i=s.mods.indexOf(d.v);i<0?s.mods.push(d.v):s.mods.splice(i,1);s.mods.sort((a,b)=>MODS.indexOf(a)-MODS.indexOf(b));commit();},
+  's-move'(d){const st=topSheet(),r=resolve(st.path),j=r.idx+ +d.d;if(j<0||j>=r.arr.length)return;[r.arr[r.idx],r.arr[j]]=[r.arr[j],r.arr[r.idx]];const p=st.path.split('.');p[p.length-1]=j;st.path=p.join('.');commit();},
+  's-dup'(){const st=topSheet(),r=resolve(st.path);r.arr.splice(r.idx+1,0,reId(r.step));saveClass(curId);render();toast('Duplicated');},
+  's-del'(){const st=topSheet(),r=resolve(st.path);if(!st.confirm){st.confirm=true;drawSheet();return;}r.arr.splice(r.idx,1);saveClass(curId);stack.pop();drawSheet(true);render();},
+  's-ungroup'(){const st=topSheet(),r=resolve(st.path);r.arr.splice(r.idx,1,...r.step.steps);saveClass(curId);stack.pop();drawSheet(true);render();toast('Ungrouped');},
+  'b-add'(){const st=topSheet(),r=resolve(st.path);openPicker({mode:'pick',only:'exercises',cpath:r.cpath,tab:'sugg',title:r.step.parts.length?'Add a layer':'First layer',onPick:id=>{const s=liveStep(st);if(s&&s.parts){s.parts.push({ref:id});commit();toast('Layer added');}}});},
+  'b-with'(d){const st=topSheet(),r=resolve(st.path),p=r.step.parts[+d.x];openPicker({mode:'pick',only:'exercises',cpath:r.cpath,title:'Pair with '+nm(p.ref),onPick:id=>{const s=liveStep(st),t=s?.parts?.[+d.x];if(t){t.with=id;commit();}}});},
+  'b-unwith'(d){const p=resolve(topSheet().path).step.parts[+d.x];delete p.with;delete p.withAlt;commit();},
+  'b-cues'(d){const st=topSheet();st.openPart=st.openPart===+d.x?null:+d.x;drawSheet();},
+  'b-mod'(d){const s=liveStep(topSheet()),p=s?.parts?.[+d.x];if(!p)return;p.mods=p.mods||[];const i=p.mods.indexOf(d.v);i<0?p.mods.push(d.v):p.mods.splice(i,1);p.mods.sort((a,b)=>MODS.indexOf(a)-MODS.indexOf(b));if(!p.mods.length)delete p.mods;commit();},
+  'b-rm'(d){const st=topSheet();resolve(st.path).step.parts.splice(+d.x,1);if(normalizeBuild(st.path)&&!resolve(st.path).step)stack.pop();commit();},
+  /* library */
+  libtab(d){libTab=d.v;libQ='';render();},
+  libnew(){openLibEdit(libTab,null);},
+  libedit(d){openLibEdit(libTab,d.id);},
+  'd-w'(){const d=topSheet().draft;d.weights=!d.weights;drawSheet();},
+  'd-sec'(e){const d=topSheet().draft;d.sections=d.sections||[];const i=d.sections.indexOf(e.v);i<0?d.sections.push(e.v):d.sections.splice(i,1);drawSheet();},
+  'd-addnext'(){const st=topSheet();openPicker({mode:'pick',only:'poses',title:'Flows into',onPick:id=>{if(!st.draft.next.includes(id))st.draft.next.push(id);drawSheet();}});},
+  'd-addanchor'(){const st=topSheet();openPicker({mode:'pick',only:'poses',title:'Done in pose',onPick:id=>{if(!st.draft.anchors.includes(id))st.draft.anchors.push(id);drawSheet();}});},
+  'd-rmnext'(e){topSheet().draft.next.splice(+e.x,1);drawSheet();},
+  'd-rmanchor'(e){topSheet().draft.anchors.splice(+e.x,1);drawSheet();},
+  'd-save'(){
+    const st=topSheet(),d=st.draft;d.name=(d.name||'').trim();
+    if(!d.name){toast('Add a name first');return;}
+    if(!d.id)d.id=d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+uid().slice(0,4);
+    (st.kind==='poses'?LIB.poses:LIB.exercises)[d.id]=d;saveLib();stack.pop();drawSheet(true);render();toast('Saved');
+  },
+  'd-del'(){
+    const st=topSheet(),id=st.draft.id;
+    if(!st.confirm){st.confirm=true;drawSheet();const n=usageCount(id);if(n)toast(`Used ${n} time${n>1?'s':''} in your classes`);return;}
+    delete (st.kind==='poses'?LIB.poses:LIB.exercises)[id];saveLib();stack.pop();drawSheet(true);render();toast('Deleted');
+  }
+};
+const INP={
+  cname(v){const c=cur();c.name=v;if(isBankDoc(c)&&c.blocks[0]?.type==='custom')c.blocks[0].name=v;saveClass(curId,600);},
+  theme(v){cur().theme=v;saveClass(curId,600);},
+  playlist(v){cur().playlist=v.trim();saveClass(curId,600);},
+  bname(v){const st=topSheet();cur().blocks[st.i].name=v;saveClass(curId,600);},
+  's-note'(v){const s=resolve(topSheet().path).step;if(s){s.note=v;saveClass(curId,600);}},
+  's-text'(v){const s=resolve(topSheet().path).step;if(s){s.text=v;saveClass(curId,600);}},
+  pq(v){const st=topSheet();st.q=v;$('#plist').innerHTML=pickerList(st);},
+  lq(v){libQ=v;$('#llist').innerHTML=libList();},
+  'd-name'(v){topSheet().draft.name=v;},
+  'bc-name'(v){topSheet().name=v;},
+  'j-note'(v){const e=JOURNAL[topSheet().id];if(e){e.note=v;saveClass(e.id,600);}},
+  'j-date'(v){const e=JOURNAL[topSheet().id];if(!e||!v)return;const t=new Date(v+'T'+toLocalInput(e.startedAt).slice(11)).getTime();if(!isNaN(t)){e.startedAt=t;saveClass(e.id,600);}},
+  'j-time'(v){const e=JOURNAL[topSheet().id];if(!e||!v)return;const t=new Date(toLocalInput(e.startedAt).slice(0,10)+'T'+v).getTime();if(!isNaN(t)){e.startedAt=t;saveClass(e.id,600);}},
+  'j-min'(v){const e=JOURNAL[topSheet().id],n=parseInt(v,10);if(e&&n>0){e.minutes=n;saveClass(e.id,600);}},
+  jplan(v){jPlan=v;render();},
+  cmpa(v){cmpA=v;render();},
+  cmpb(v){cmpB=v;render();},
+  'd-sk'(v){topSheet().draft.sk=v;},
+  'd-mus'(v){topSheet().draft.muscles=v.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=ACT[t.dataset.a];if(f){e.preventDefault();f(t.dataset,t);}});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-in]');if(t&&INP[t.dataset.in])INP[t.dataset.in](t.value,t.dataset);});
+document.addEventListener('focusout',e=>{if(['bname','cname','theme','playlist'].includes(e.target.dataset?.in))setTimeout(()=>{if(!stack.length)render();},0);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length){ACT.sheetclose();}});
+
+/* ---------- blocks from other classes ---------- */
+function previewLabel(s){if(s.k==='build')return s.parts.map(p=>nm(p.ref)+(p.mods?.length?' ('+p.mods.join(', ')+')':'')).join(', ')+(s.mods?.length?' ('+s.mods.join(', ')+')':'');return stepLabel(s)+(s.mods?.length?' ('+s.mods.join(', ')+')':'');}
+function blockPreview(b){
+  let swaps=0;
+  const parts=b.steps.map(s=>{if(s.k==='sides'){swaps+=swapPairs(s.steps).length;return 'Each side: '+s.steps.map(previewLabel).join(', ');}return previewLabel(s);});
+  let t=parts.join(' → ')||'Empty block';if(t.length>240)t=t.slice(0,240).replace(/\s\S*$/,'')+'…';
+  return `${esc(t)}${swaps?` <span class="sw">· ${swaps} side 2 swap${swaps>1?'s':''}</span>`:''}`;
+}
+function sourcesFor(b){
+  const out=[];
+  const g=groupOf(b);
+  for(const c of [...Object.values(BANK),...Object.values(CLASSES)]){if(c.id===curId)continue;for(const x of c.blocks)if(x.type===b.type&&cf(x)===cf(b)||(g>=0&&groupOf(x)===g))out.push({c,x});}
+  const same=x=>x.type===b.type&&cf(x)===cf(b)?1:0,mine=blockSig(b);
+  out.sort((a,z)=>(isBankDoc(z.c)?1:0)-(isBankDoc(a.c)?1:0)||same(z.x)-same(a.x)||(z.c.updatedAt||0)-(a.c.updatedAt||0));
+  const seen=new Set([mine]);
+  return out.filter(({x})=>{const s=blockSig(x);if(seen.has(s))return false;seen.add(s);return true;});
+}
+function srcTitle(c,x){
+  if(isBankDoc(c))return isDefaultName(c)?`<span class="chip">Saved</span> ${esc(bankLabel(c))}`:`<span class="chip">Saved</span> ${esc(c.name)} <span class="meta">· ${esc(blockCat(x))}</span>`;
+  return esc(c.name)+` <span class="meta">· ${esc(x.type==='custom'?bname(x):blockCat(x))}</span>`;
+}
+function copySteps(x){return x.steps.map(reId);}
+let undoFn=null,undoT;
+function showUndo(msg,fn){undoFn=fn;$('#undotxt').textContent=msg;$('#undo').classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>{$('#undo').classList.remove('on');undoFn=null;},7000);}
+function findSrc(cid,bid){return docOf(cid)?.blocks.find(x=>x.id===bid);}
+function restoreBlock(bid,prev){const c=cur();if(!c)return;const i=c.blocks.findIndex(x=>x.id===bid);if(i<0)return;c.blocks[i]=prev;saveClass(curId);render();}
+Object.assign(ACT,{
+  'b-from'(){
+    const i=topSheet().i;
+    pushSheet({type:'from',i,html(){
+      const b=cur().blocks[this.i];
+      return head('Replace '+bname(b),'Cancel')+`<p class="meta">Pick a version to copy in. The other class stays unchanged.</p>`+
+        sourcesFor(b).map(({c,x})=>`<div class="src"><div class="srch"><span class="srct">${srcTitle(c,x)}</span><button class="btn sm" data-a="b-usefrom" data-cid="${c.id}" data-bid="${x.id}">Use this</button></div><p>${blockPreview(x)}</p></div>`).join('');
+    }});
+  },
+  'b-usefrom'(d){
+    const st=topSheet(),src=findSrc(d.cid,d.bid),tgt=cur().blocks[st.i];if(!src||!tgt)return;
+    const prev=clone(tgt);
+    tgt.steps=copySteps(src);if(src.from)tgt.from=clone(src.from);else delete tgt.from;if(src.name&&!isBankDoc(cur()))tgt.name=src.name;else if(!isBankDoc(cur()))delete tgt.name;if(src.focus)tgt.focus=src.focus;
+    saveClass(curId);stack.length=0;drawSheet();render();
+    showUndo(`${bname(tgt)} replaced from ${docLabel(docOf(d.cid))}`,()=>restoreBlock(tgt.id,prev));
+  },
+  addfrom(){
+    pushSheet({type:'addfrom',html(){
+      const c=cur(),have=new Set(c.blocks.map(b=>b.type));
+      const others=Object.values(CLASSES).filter(x=>x.id!==curId).sort((a,z)=>(z.base?1:0)-(a.base?1:0)||(z.updatedAt||0)-(a.updatedAt||0));
+      const saved=uniqBank();
+      return head('Add a saved block','Done')+`<p class="meta">Copies a block into this class. Add keeps what you have; Replace mine swaps out your current one.</p>`+
+        (saved.length?`<h4 class="cgroup">Saved blocks</h4>`+saved.map(o=>{const x=o.blocks[0];if(!x)return '';const rep=x.type!=='custom'&&have.has(x.type);
+          return `<div class="src"><div class="srch"><span class="srct">${esc(bankLabel(o))}${isDefaultName(o)?'':` <span class="meta">· ${esc(blockCat(x))}</span>`}</span><span class="hbtns"><button class="btn sm" data-a="add-usefrom" data-cid="${o.id}" data-bid="${x.id}">Add</button>${rep?`<button class="btn sm ghost" data-a="add-usefrom" data-m="replace" data-cid="${o.id}" data-bid="${x.id}">Replace mine</button>`:''}</span></div><p>${blockPreview(x)}</p></div>`;}).join(''):'')+
+        others.map(o=>`<h4 class="cgroup">${esc(o.name)}</h4>`+o.blocks.map(x=>{const rep=x.type!=='custom'&&have.has(x.type);
+          return `<div class="src"><div class="srch"><span class="srct">${esc(bname(x))}</span><span class="hbtns"><button class="btn sm" data-a="add-usefrom" data-cid="${o.id}" data-bid="${x.id}">Add</button>${rep?`<button class="btn sm ghost" data-a="add-usefrom" data-m="replace" data-cid="${o.id}" data-bid="${x.id}">Replace mine</button>`:''}</span></div><p>${blockPreview(x)}</p></div>`;}).join('')).join('');
+    }});
+  },
+  'add-usefrom'(d){
+    const src=findSrc(d.cid,d.bid),c=cur();if(!src)return;
+    const existing=d.m==='replace'&&src.type!=='custom'&&c.blocks.find(x=>x.type===src.type);
+    if(existing){
+      const prev=clone(existing);
+      existing.steps=copySteps(src);if(src.from)existing.from=clone(src.from);else delete existing.from;if(src.name)existing.name=src.name;else delete existing.name;
+      saveClass(curId);stack.length=0;drawSheet();render();
+      showUndo(`${bname(existing)} replaced from ${docLabel(docOf(d.cid))}`,()=>restoreBlock(existing.id,prev));
+    }else{
+      let blk;const lastSame=c.blocks.map(x=>x.type).lastIndexOf(src.type);
+      if(lastSame>=0&&src.type!=='custom'){blk={id:uid(),type:src.type,steps:[]};c.blocks.splice(lastSame+1,0,blk);}else blk=insertBlock(c,src.type);
+      blk.steps=copySteps(src);if(src.from)blk.from=clone(src.from);if(src.name)blk.name=src.name;else delete blk.name;if(src.focus)blk.focus=src.focus;
+      saveClass(curId);stack.length=0;drawSheet();render();
+      showUndo(`${bname(blk)} added from ${docLabel(docOf(d.cid))}`,()=>{const cc=cur();const i=cc.blocks.findIndex(x=>x.id===blk.id);if(i>=0){cc.blocks.splice(i,1);saveClass(curId);render();}});
+    }
+  },
+  undo(){const f=undoFn;undoFn=null;$('#undo').classList.remove('on');if(f)f();}
+});
+
+/* ---------- compare two classes ---------- */
+function stepTokens(steps){
+  const out=[];
+  for(const s of steps){if(s.k==='sides'){for(const x of s.steps)out.push(previewLabel(x)+(swapPairs([x]).length?' ↔ '+swapPairs([x]).map(([a,b])=>nm(b)).join(', '):''));}else out.push(previewLabel(s));}
+  return out;
+}
+function markedFlow(b,other){
+  if(!b)return '<span class="none">Not in this class</span>';
+  const pool={};for(const t of (other?stepTokens(other.steps):[]))pool[t]=(pool[t]||0)+1;
+  const toks=stepTokens(b.steps);if(!toks.length)return '<span class="none">Empty block</span>';
+  return toks.map(t=>{if(pool[t]){pool[t]--;return esc(t);}return `<span class="only">${esc(t)}</span>`;}).join(' → ');
+}
+function blockKey(b){return b.type==='custom'?'custom:'+(bname(b)||'').toLowerCase():b.type;}
+function compareHTML(){
+  const plans=Object.values(CLASSES).sort((a,b)=>(b.base?1:0)-(a.base?1:0)||a.name.localeCompare(b.name));
+  const A=CLASSES[cmpA],B=CLASSES[cmpB];
+  const sel=(v,which)=>`<select data-in="${which}" aria-label="Class ${which==='cmpa'?'one':'two'}"><option value="">Choose a class</option>${plans.map(c=>`<option value="${c.id}" ${v===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+  let h=`<div class="bar"><button class="back" data-a="nav" data-v="home">‹ Classes</button></div><h1>Compare classes</h1>
+  <div class="cmppick">${sel(cmpA,'cmpa')}${sel(cmpB,'cmpb')}</div>`;
+  if(!A||!B)return h+'<p class="meta">Pick two classes to see them section by section.</p>';
+  if(A===B)return h+'<p class="meta">Pick two different classes.</p>';
+  const keys=[];for(const b of [...A.blocks,...B.blocks]){const k=blockKey(b);if(!keys.includes(k))keys.push(k);}
+  const find=(c,k)=>c.blocks.find(b=>blockKey(b)===k);
+  let same=0;
+  const rows=keys.map(k=>{
+    const a=find(A,k),b=find(B,k),title=bname(a||b)+((a||b).type==='custom'?' · custom':'');
+    if(a&&b&&blockSig(a)===blockSig(b)){same++;return `<section class="cmpsec"><h3>${esc(title)} <span class="same">Same</span></h3><div class="cmpcol">${markedFlow(a,b)}</div></section>`;}
+    return `<section class="cmpsec"><h3>${esc(title)} <span class="diffb">${a&&b?'Different':'Only in one'}</span></h3><div class="cmpcols">
+      <div class="cmpcol"><span class="who">${esc(A.name)}</span>${markedFlow(a,b)}</div>
+      <div class="cmpcol"><span class="who">${esc(B.name)}</span>${markedFlow(b,a)}</div></div></section>`;
+  });
+  const ord=c=>c.blocks.map(x=>bname(x)).join(' / ');
+  const lt=c=>{const e=planEntries(c.id).filter(x=>!inClass(x));return e.length?`last taught ${fmtDay(e[0].startedAt)}`:'not taught yet';};
+  h+=`<p class="cmpsum">${same} of ${keys.length} sections are the same. Steps in <span style="color:var(--swap);font-weight:700">purple</span> appear in only one class.</p>
+  <section class="cmpsec"><h3>Overview</h3><div class="cmpcols">
+    <div class="cmpcol"><span class="who">${esc(A.name)}</span>${A.theme?'Theme: '+esc(A.theme)+'<br>':''}${lt(A)}<br><span class="meta">${esc(ord(A))}</span></div>
+    <div class="cmpcol"><span class="who">${esc(B.name)}</span>${B.theme?'Theme: '+esc(B.theme)+'<br>':''}${lt(B)}<br><span class="meta">${esc(ord(B))}</span></div></div></section>`+rows.join('');
+  return h;
+}
+Object.assign(ACT,{
+  'cmp-start'(d){stack.length=0;drawSheet();cmpA=d&&d.id?d.id:(cmpA&&CLASSES[cmpA]?cmpA:'');if(cmpB===cmpA)cmpB='';view='compare';render();scrollTo(0,0);}
+});
+
+/* ---------- class journal ---------- */
+const IN_CLASS_MS=65*60000;
+const RATINGS={
+  love:{name:'Loved it',color:'#E0557A',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="currentColor"/></svg>'},
+  good:{name:'Felt good',color:'#E9A21B',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.8" cy="10" r="1.3" fill="currentColor"/><circle cx="15.2" cy="10" r="1.3" fill="currentColor"/><path d="M8 14.2c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'},
+  grow:{name:'Room to grow',color:'#3C9A5F',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13c0-4 2.6-7 7-7 0 4.2-2.8 7-7 7z" fill="currentColor"/><path d="M12 15c0-3.3-2.2-5.8-6-5.8 0 3.5 2.4 5.8 6 5.8z" fill="currentColor" opacity=".75"/></svg>'}
+};
+const rIcon=k=>RATINGS[k]?`<span class="rico" style="color:${RATINGS[k].color}" title="${RATINGS[k].name}">${RATINGS[k].svg}</span>`:'<span class="rico"></span>';
+const inClass=e=>!e.manual&&Date.now()-e.startedAt<IN_CLASS_MS;
+const taught=()=>Object.values(JOURNAL).filter(e=>!inClass(e));
+const fmtDay=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const fmtTime=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const fmtHours=m=>{const h=m/60;return (Math.round(h*10)/10).toString().replace(/\.0$/,'');};
+function toLocalInput(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`;}
+function timeOptions(t){
+  const cur=toLocalInput(t).slice(11),opts=[];
+  for(let m=0;m<1440;m+=15)opts.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+  if(!opts.includes(cur))opts.push(cur),opts.sort();
+  const lab=v=>{const [H,M]=v.split(':').map(Number);return new Date(2000,0,1,H,M).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});};
+  return opts.map(v=>`<option value="${v}" ${v===cur?'selected':''}>${lab(v)}</option>`).join('');
+}
+function planEntries(pid){return Object.values(JOURNAL).filter(e=>e.planId===pid).sort((a,b)=>b.startedAt-a.startedAt);}
+function lastTaughtLine(pid){
+  const es=planEntries(pid).filter(e=>!inClass(e));
+  const live=planEntries(pid).find(inClass);
+  if(live)return '<span class="lastt">Teaching now</span>';
+  return es.length?`<span class="lastt">Last taught ${fmtDay(es[0].startedAt)} · ${es.length} time${es.length>1?'s':''}</span>`:'';
+}
+function startHTML(c){
+  const live=planEntries(c.id).find(inClass);
+  let h=live?`<div class="inclass"><span class="pulse" aria-hidden="true"></span><span style="flex:1">In class since ${fmtTime(live.startedAt)}</span><button class="linkbtn" data-a="j-open" data-id="${live.id}">Notes</button><button class="linkbtn warn" data-a="j-discard" data-id="${live.id}">Discard</button></div>`
+    :`<div class="startbox"><button class="btn startbtn" data-a="startclass">▶ Start class</button><span class="meta">Logs this class in your journal</span></div>`;
+  const past=planEntries(c.id).filter(e=>!inClass(e)).slice(0,4);
+  if(past.length)h+=`<div class="hist"><span>Taught</span>${past.map(e=>`<button data-a="j-open" data-id="${e.id}">${RATINGS[e.rating]?`<span style="color:${RATINGS[e.rating].color};display:inline-flex;width:14px;height:14px">${RATINGS[e.rating].svg}</span>`:''}${fmtDay(e.startedAt)}</button>`).join('')}${planEntries(c.id).filter(e=>!inClass(e)).length>4?`<button data-a="j-plan" data-id="${c.id}">All</button>`:''}</div>`;
+  return h;
+}
+function snapshotOf(c){return {name:c.name,theme:c.theme||'',blocks:clone(c.blocks)};}
+function journalHTML(){
+  const all=taught(),now=new Date(),mStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  const mins=all.reduce((s,e)=>s+(+e.minutes||60),0),month=all.filter(e=>e.startedAt>=mStart).length;
+  const plans=[...new Set(Object.values(JOURNAL).map(e=>e.planId))].map(id=>({id,name:(CLASSES[id]?.name)||Object.values(JOURNAL).find(e=>e.planId===id)?.planName||'Class'}));
+  let list=Object.values(JOURNAL).filter(e=>(!jPlan||e.planId===jPlan)&&(!jRating||e.rating===jRating)).sort((a,b)=>b.startedAt-a.startedAt);
+  return `<div class="homeh"><h1>Journal</h1><button class="btn" data-a="j-new">Log a past class</button></div>
+  <div class="stats"><div class="stat"><b>${all.length}</b><span>classes taught</span></div><div class="stat"><b>${fmtHours(mins)}</b><span>teaching hours</span></div><div class="stat"><b>${month}</b><span>this month</span></div></div>
+  ${Object.keys(JOURNAL).length?`<div class="jfilters"><select data-in="jplan" aria-label="Filter by class plan"><option value="">All class plans</option>${plans.map(p=>`<option value="${p.id}" ${jPlan===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+    <div class="toggles">${Object.entries(RATINGS).map(([k,r])=>`<button class="tog" data-a="j-rf" data-v="${k}" aria-pressed="${jRating===k}" aria-label="${r.name}" title="${r.name}" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px"><span style="color:${r.color};display:inline-flex;width:16px;height:16px">${r.svg}</span></button>`).join('')}</div></div>`:''}
+  ${list.length?list.map(e=>{const d=new Date(e.startedAt);return `<button class="jentry" data-a="j-open" data-id="${e.id}"><span class="jdate"><span>${d.toLocaleDateString(undefined,{month:'short'})}</span><b>${d.getDate()}</b></span><span class="jbody"><span class="jn">${esc(CLASSES[e.planId]?.name||e.planName||'Class')}${inClass(e)?'<span class="badge">In class</span>':''}</span><span class="jm">${fmtDay(e.startedAt)} · ${fmtTime(e.startedAt)} · ${+e.minutes||60} min</span>${e.note?`<span class="jt">${esc(e.note)}</span>`:''}</span>${rIcon(e.rating)}</button>`;}).join('')
+   :`<p class="empty">${Object.keys(JOURNAL).length?'No entries match these filters.':'No classes logged yet. Tap Start class on a plan when you teach, or log a past class here.'}</p>`}`;
+}
+function openEntry(id){
+  pushSheet({type:'jentry',id,confirm:false,html(){
+    const e=JOURNAL[id];if(!e)return head('Journal entry')+'<p class="meta">This entry was removed.</p>';
+    const live=inClass(e),pname=CLASSES[e.planId]?.name||e.planName||'Class';
+    return head(pname,'Done')+`${live?'<p class="meta">In class now · becomes a taught class 65 minutes after you started</p>':''}
+    <div class="jwhen"><label class="field jf"><span class="lbl">Date</span><input type="date" data-in="j-date" value="${toLocalInput(e.startedAt).slice(0,10)}"></label>
+      <label class="field jf"><span class="lbl">Time</span><select data-in="j-time">${timeOptions(e.startedAt)}</select></label>
+      <label class="field jf"><span class="lbl">Minutes</span><input type="number" min="5" max="240" step="5" data-in="j-min" value="${+e.minutes||60}"></label></div>
+    <div class="field"><span class="lbl">How did it go?</span><div class="rates">${Object.entries(RATINGS).map(([k,r])=>`<button class="rate" data-a="j-rate" data-v="${k}" aria-pressed="${e.rating===k}"><span style="color:${r.color};display:inline-flex">${r.svg}</span>${r.name}</button>`).join('')}</div></div>
+    <label class="field"><span class="lbl">Notes</span><textarea data-in="j-note" rows="4" placeholder="Thoughts, how it felt, feedback from students…">${esc(e.note||'')}</textarea></label>
+    ${e.snapshot?`<h4 class="cgroup">Flow as taught</h4>${e.snapshot.theme?`<p class="meta">Theme: ${esc(e.snapshot.theme)}</p>`:''}${e.snapshot.blocks.map(b=>`<div class="src"><div class="srch"><span class="srct">${esc(bname(b))}</span></div><p>${blockPreview(b)}</p></div>`).join('')}`:''}
+    ${CLASSES[e.planId]?`<button class="btn ghost full" data-a="j-goplan" data-id="${e.planId}">Open class plan</button>`:''}
+    <div class="row" style="margin-top:14px"><button class="btn danger" data-a="j-del">${this.confirm?'Tap again to delete':live?'Discard this class':'Delete entry'}</button></div>`;
+  }});
+}
+Object.assign(ACT,{
+  startclass(){
+    const c=cur();if(!c)return;const id=uid();
+    JOURNAL[id]={id,planId:c.id,planName:c.name,startedAt:Date.now(),minutes:60,rating:null,note:'',snapshot:snapshotOf(c),updatedAt:Date.now()};
+    saveClass(id,0);render();toast('Class started. Have a great one!');
+  },
+  'j-open'(d){openEntry(d.id);},
+  'j-discard'(d){const e=JOURNAL[d.id];if(!e)return;const prev=clone(e);deleteClass(d.id);render();showUndo('Class discarded',()=>{JOURNAL[prev.id]=prev;saveClass(prev.id,0);render();});},
+  'j-rate'(d){const e=JOURNAL[topSheet().id];if(!e)return;e.rating=e.rating===d.v?null:d.v;saveClass(e.id);drawSheet();render();},
+  'j-del'(){const st=topSheet(),e=JOURNAL[st.id];if(!e)return;if(!st.confirm){st.confirm=true;drawSheet();return;}deleteClass(e.id);stack.length=0;drawSheet();render();toast('Entry removed');},
+  'j-goplan'(d){stack.length=0;drawSheet();backView='home';curId=d.id;view='class';mode='review';render();scrollTo(0,0);},
+  'j-plan'(d){jPlan=d.id;jRating='';view='journal';render();scrollTo(0,0);},
+  'j-rf'(d){jRating=jRating===d.v?'':d.v;render();},
+  'j-new'(){
+    const plans=Object.values(CLASSES).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+    pushSheet({type:'jnew',html(){return head('Log a past class','Cancel')+`<p class="meta">Pick the plan you taught. You can set the date and time next.</p>`+
+      plans.map(c=>`<button class="pitem" data-a="j-newpick" data-id="${c.id}"><span class="k"></span><span><span class="ln sname">${esc(c.name)}</span>${lastTaughtLine(c.id)}</span></button>`).join('')+
+      `<button class="pitem" data-a="j-newpick" data-id=""><span class="k e"></span><span><span class="ln sname">A class not in my plans</span><span class="ln meta">Logs the date and your notes only</span></span></button>`;}});
+  },
+  'j-newpick'(d){
+    const c=d.id?CLASSES[d.id]:null,id=uid(),t=new Date();t.setMinutes(0,0,0);
+    JOURNAL[id]={id,planId:c?c.id:'',planName:c?c.name:'Class',startedAt:t.getTime()-3600000,minutes:60,rating:null,note:'',manual:true,updatedAt:Date.now()};
+    if(c)JOURNAL[id].snapshot=snapshotOf(c);
+    saveClass(id,0);stack.length=0;drawSheet();render();openEntry(id);
+  }
+});
+setInterval(()=>{if(status==='ready'&&Object.values(JOURNAL).some(e=>!e.manual&&Date.now()-e.startedAt<IN_CLASS_MS+70000))softRender();},60000);
+
+/* ---------- Sun B from Sculpt poses ---------- */
+function derivePoses(steps){
+  const out=[];
+  for(const s of steps){
+    if(s.k==='pose'){const p={id:uid(),k:'pose',ref:s.ref};if(s.alt)p.alt=s.alt;out.push(p);}
+    else if(s.k==='flow')out.push({id:uid(),k:'flow'});
+    else if(s.k==='sides'){const inner=derivePoses(s.steps);if(inner.length)out.push({id:uid(),k:'sides',steps:inner});}
+  }
+  const res=[];
+  for(const s of out){const l=res[res.length-1];
+    if(l&&l.k===s.k&&(s.k==='flow'||(s.k==='pose'&&l.ref===s.ref&&(l.alt||'')===(s.alt||''))))continue;
+    res.push(s);}
+  return res;
+}
+const skelSig=b=>JSON.stringify(normSteps(derivePoses(b.steps)));
+function findBlockById(docId,blockId){const d=docOf(docId);const b=d?.blocks.find(x=>x.id===blockId);return b?{d,b}:null;}
+function sourceLabel(d){return isBankDoc(d)?bankLabel(d):d.name;}
+function linkState(b){
+  if(!b.from)return null;
+  const f=findBlockById(b.from.doc,b.from.block);
+  if(!f)return {gone:true,name:b.from.name};
+  return {changed:skelSig(f.b)!==b.from.skel,name:sourceLabel(f.d),src:f};
+}
+function linkedSunBs(sculptId){
+  const out=[];
+  for(const d of [...Object.values(CLASSES),...Object.values(BANK)])for(const b of d.blocks)if(b.from&&b.from.block===sculptId)out.push({d,b});
+  return out;
+}
+function linkLine(c,b,i,edit){
+  if(b.type==='sunB'||b.type==='sunBp'){
+    const ls=linkState(b);if(!ls)return '';
+    return `<p class="linkline">Poses from Sculpt · ${esc(ls.name)}${ls.gone?' <span class="meta">(that Sculpt was removed)</span>':ls.changed?` · <button class="linkbtn warn" data-a="b-refresh" data-i="${i}">Sculpt poses changed. Review</button>`:''}</p>`;
+  }
+  if(b.type==='sculpt'){
+    const ls=linkedSunBs(b.id);if(!ls.length)return '';
+    const here=ls.filter(x=>x.d===c).length,else_=ls.length-here;
+    return `<p class="linkline">Linked Sun B${ls.length>1?'s':''}: ${[here?'this class':'',else_?`${else_} elsewhere`:''].filter(Boolean).join(', ')}</p>`;
+  }
+  return '';
+}
+
+/* ---------- block identity ---------- */
+function normSteps(o){
+  if(Array.isArray(o))return o.map(normSteps);
+  if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o).sort()){if(k==='id')continue;const v=o[k];if(k==='mods'&&(!v||!v.length))continue;if(k==='note'&&!v)continue;r[k]=normSteps(v);}return r;}
+  return o;
+}
+const blockSig=b=>JSON.stringify([b.type,normSteps(b.steps)]);
+function usageMap(){const m={};for(const c of Object.values(CLASSES))for(const b of c.blocks){const s=blockSig(b);(m[s]=m[s]||[]).includes(c.name)||(m[s]=m[s]||[]).push(c.name);}return m;}
+function uniqBank(){const seen=new Map();for(const d of Object.values(BANK).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))){if(!d.blocks[0])continue;const s=blockSig(d.blocks[0]);if(!seen.has(s))seen.set(s,d);}return [...seen.values()];}
+function isDefaultName(d){const b=d.blocks[0];if(!b||b.type==='custom')return false;const cat=BUCKET[b.type]?.name||'',n=(d.name||'').trim();return !n||n===cat||n==='New '+cat||n.startsWith(cat+' from ');}
+function bankLabel(d,um){if(!isDefaultName(d))return d.name;const n=(um||usageMap())[blockSig(d.blocks[0])]||[];return blockCat(d.blocks[0])+' · '+(n.length?n.join(', '):'not in a class yet');}
+const docLabel=c=>isBankDoc(c)?bankLabel(c):c.name;
+function usedIn(b,um){const n=(um||usageMap())[blockSig(b)]||[];return n.length?'Used in '+n.map(esc).join(', '):'Not in a class yet';}
+
+/* ---------- build a class from saved blocks ---------- */
+function baseClass(){return Object.values(CLASSES).find(c=>c.base);}
+function slotOptions(type){
+  const g=groupOf({type});
+  return uniqBank().filter(d=>d.blocks[0]&&(d.blocks[0].type===type||(g>=0&&groupOf(d.blocks[0])===g)))
+    .sort((a,b)=>(b.blocks[0].type===type)-(a.blocks[0].type===type)||(b.updatedAt||0)-(a.updatedAt||0));
+}
+function builderHTML(st){
+  const base=baseClass(),slots=(base?base.blocks:BUCKETS.filter(b=>!b.optional).map(b=>({type:b.id})));
+  const baseName=base?base.name:'empty block';
+  let h=head('Build a new class','Cancel')+
+    `<label class="field"><span class="lbl">Class name</span><input type="text" data-in="bc-name" value="${esc(st.name)}"></label>
+    <p class="meta">Pick a saved block for any section. Sections you leave alone use ${esc(baseName)}.</p>`;
+  for(const s of slots){
+    const t=s.type,opts=slotOptions(t),pick=st.picks[t],pd=pick&&BANK[pick],open=st.open===t;
+    const tname=BUCKET[t]?.name||bname(s);
+    h+=`<div class="bslot"><button class="bsh" data-a="bc-open" data-t="${t}" aria-expanded="${open}"><span class="bst"><span class="bsn">${esc(tname)}</span><span class="bsc ${pd?'on':''}">${pd?esc(bankLabel(pd)):esc(baseName)}${opts.length?` · ${opts.length} saved`:''}</span></span><span class="chev" aria-hidden="true">${opts.length?(open?'▴':'▾'):''}</span></button>`;
+    if(open&&opts.length){
+      h+=`<button class="bopt" data-a="bc-pick" data-t="${t}" data-id="" aria-pressed="${!pd}"><span class="rad"></span><span class="bo"><b>${esc(baseName)}</b>${s.steps?`<span class="meta">${blockPreview(s)}</span>`:''}</span></button>`+
+        opts.map(d=>`<button class="bopt" data-a="bc-pick" data-t="${t}" data-id="${d.id}" aria-pressed="${pick===d.id}"><span class="rad"></span><span class="bo"><b>${esc(bankLabel(d))}</b><span class="meta"><span class="chip">${esc(blockCat(d.blocks[0]))}</span> ${blockPreview(d.blocks[0])}</span></span></button>`).join('');
+    }
+    h+='</div>';
+  }
+  const n=Object.values(st.picks).filter(Boolean).length;
+  h+=`<button class="btn full" data-a="bc-create" style="margin-top:16px">Create class${n?` with ${n} saved block${n>1?'s':''}`:''}</button>`;
+  return h;
+}
+Object.assign(ACT,{
+  buildclass(d){
+    const st={type:'builder',name:'New class',picks:{},open:null,html(){return builderHTML(this);}};
+    const src=d&&d.id&&BANK[d.id];
+    if(src){const b=src.blocks[0],base=baseClass(),types=base?base.blocks.map(x=>x.type):BUCKETS.map(x=>x.id);
+      const slot=types.includes(b.type)?b.type:types.find(t=>groupOf({type:t})===groupOf(b));
+      if(slot){st.picks[slot]=src.id;st.open=slot;}else toast('Pick where this block goes in the class');
+    }
+    stack.length=0;pushSheet(st);
+  },
+  'bc-open'(d){const st=topSheet();st.open=st.open===d.t?null:d.t;drawSheet();},
+  'bc-pick'(d){const st=topSheet();if(d.id)st.picks[d.t]=d.id;else delete st.picks[d.t];drawSheet();},
+  'bc-create'(){
+    const st=topSheet(),base=baseClass(),id=uid();
+    let blocks=base?base.blocks.map(b=>({...reId(b),steps:b.steps.map(reId)})):BUCKETS.filter(b=>!b.optional).map(b=>({id:uid(),type:b.id,steps:[]}));
+    for(const b of blocks){const pd=BANK[st.picks[b.type]];if(pd){b.steps=copySteps(pd.blocks[0]);delete b.name;if(pd.blocks[0].from)b.from=clone(pd.blocks[0].from);else delete b.from;}}
+    const cls={id,name:(st.name||'').trim()||'New class',base:false,blocks,updatedAt:Date.now()};
+    CLASSES[id]=cls;saveClass(id,0);
+    stack.length=0;drawSheet();backView='home';curId=id;view='class';mode='review';render();scrollTo(0,0);toast('Class created');
+  }
+});
+
+/* ---------- drag and drop ---------- */
+let drag=null;
+function stepLabel(s){return s.k==='pose'||s.k==='ex'?nm(s.ref)+(s.with?' + '+nm(s.with):''):s.k==='build'?(s.parts.map(p=>nm(p.ref)).join(', ')||'Layered build'):s.k==='flow'?'Vinyasa':s.k==='marker'?s.text:'Each-side group';}
+function railAt(x,y){
+  let el=document.elementFromPoint(x,y),rail=el&&el.closest('#app ol.rail[data-c]');
+  if(!rail){
+    let best=null,bd=1e9;
+    for(const r of document.querySelectorAll('#app ol.rail[data-c]')){
+      const b=r.getBoundingClientRect(),d=y<b.top?b.top-y:y>b.bottom?y-b.bottom:0;
+      if(d<bd){bd=d;best=r;}
+    }
+    rail=bd<60?best:null;
+  }
+  if(!rail)return null;
+  if(drag.li.contains(rail))rail=drag.li.parentElement;
+  if(drag.step.k==='sides'&&rail.dataset.c.includes('.'))rail=rail.closest('li.gwrap').parentElement;
+  return rail;
+}
+function moveDrag(x,y){
+  drag.x=x;drag.y=y;
+  drag.ghost.style.transform=`translate(${Math.min(x+14,innerWidth-80)}px,${y-44}px)`;
+  const rail=railAt(x,y),line=drag.line;
+  if(!rail){drag.target=null;line.style.display='none';return;}
+  const kids=[...rail.children].filter(c=>c!==drag.li);
+  let idx=kids.length;
+  for(let k=0;k<kids.length;k++){const b=kids[k].getBoundingClientRect();if(y<b.top+b.height/2){idx=k;break;}}
+  const rb=rail.getBoundingClientRect();
+  const top=kids.length?(idx<kids.length?kids[idx].getBoundingClientRect().top:kids[kids.length-1].getBoundingClientRect().bottom):rb.top+rb.height/2;
+  Object.assign(line.style,{display:'block',top:(top-1.5)+'px',left:(rb.left+24)+'px',width:Math.max(40,rb.width-24)+'px'});
+  drag.target={c:rail.dataset.c,idx};
+}
+function autoScroll(){
+  if(!drag)return;
+  const edge=90,y=drag.y;
+  const dy=y<edge?-Math.ceil((edge-y)/6):y>innerHeight-edge?Math.ceil((y-(innerHeight-edge))/6):0;
+  if(dy){scrollBy(0,dy);moveDrag(drag.x,drag.y);}
+  drag.raf=requestAnimationFrame(autoScroll);
+}
+function endDrag(apply){
+  if(!drag)return;
+  const d=drag;drag=null;cancelAnimationFrame(d.raf);
+  d.ghost.remove();d.line.remove();document.body.classList.remove('draggingon');
+  if(apply&&d.target){
+    const src=resolve(d.path);
+    if(src.step===d.step){
+      const tgt=containerArr(d.target.c);
+      src.arr.splice(src.idx,1);
+      tgt.splice(Math.min(d.target.idx,tgt.length),0,d.step);
+      saveClass(curId);
+    }
+  }
+  render();
+}
+document.addEventListener('pointerdown',e=>{
+  const hd=e.target.closest('[data-drag]');if(!hd||mode!=='edit'||drag)return;
+  const r=resolve(hd.dataset.drag);if(!r.step)return;
+  e.preventDefault();
+  const li=hd.closest('li');
+  const ghost=document.createElement('div');ghost.className='dragghost';ghost.textContent=stepLabel(r.step);
+  const line=document.createElement('div');line.className='dropline';
+  document.body.append(ghost,line);document.body.classList.add('draggingon');
+  li.classList.add('dragging');
+  try{hd.setPointerCapture(e.pointerId);}catch(_){}
+  drag={path:hd.dataset.drag,step:r.step,li,ghost,line,x:e.clientX,y:e.clientY,target:null,pid:e.pointerId};
+  moveDrag(e.clientX,e.clientY);drag.raf=requestAnimationFrame(autoScroll);
+});
+document.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.pid){e.preventDefault();moveDrag(e.clientX,e.clientY);}},{passive:false});
+document.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pid)endDrag(true);});
+document.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pid)endDrag(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag)endDrag(false);});
+
+/* ---------- on-device storage ---------- */
+const APP_VERSION='1.0';
+const STARTER_VERSION=1;
+const PFX='ss/';
+const mem={};
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){toast('Your phone is out of space for this app. Download a backup in Settings.');return false;}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+function putDoc(path,body){lsSet(PFX+path,JSON.stringify(body));}
+function getMeta(){try{return JSON.parse(lsGet(PFX+'meta/app')||'{}');}catch(e){return {};}}
+function setMeta(m){putDoc('meta/app',m);}
+const LocalDB={doc:path=>({set:async body=>{putDoc(path,body);},delete:async()=>{lsDel(PFX+path);}})};
+function loadAll(){
+  CLASSES={};BANK={};JOURNAL={};
+  let lib={poses:[],exercises:[]};
+  const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));}catch(e){}
+  for(const k of keys){
+    if(!k||!k.startsWith(PFX))continue;
+    const path=k.slice(PFX.length),[coll,id]=path.split('/');
+    let d;try{d=JSON.parse(localStorage.getItem(k));}catch(e){continue;}
+    if(coll==='classes')CLASSES[id]={...d,id};
+    else if(coll==='blocks')BANK[id]={...d,id};
+    else if(coll==='journal')JOURNAL[id]={...d,id};
+    else if(coll==='library'&&id==='main')lib=d;
+  }
+  LIB={poses:Object.fromEntries((lib.poses||[]).map(p=>[p.id,p])),exercises:Object.fromEntries((lib.exercises||[]).map(x=>[x.id,x]))};
+}
+function starter(){return JSON.parse(document.getElementById('starter').textContent);}
+function applyStarter(force){
+  const m=getMeta();
+  if(!force&&(m.starter||0)>=STARTER_VERSION)return false;
+  const S=starter();
+  // library: add anything missing, never overwrite a teacher's edits
+  const lib=JSON.parse(lsGet(PFX+'library/main')||'{"poses":[],"exercises":[]}');
+  const have=new Set([...(lib.poses||[]),...(lib.exercises||[])].map(x=>x.id));
+  for(const x of S.library.poses)if(!have.has(x.id))(lib.poses=lib.poses||[]).push(x);
+  for(const x of S.library.exercises)if(!have.has(x.id))(lib.exercises=lib.exercises||[]).push(x);
+  putDoc('library/main',lib);
+  // Emma's plans always match the latest version shipped
+  for(const c of S.classes){
+    if(c.data.emma)putDoc('classes/'+c.id,c.data);
+    else if(!lsGet(PFX+'classes/'+c.id))putDoc('classes/'+c.id,c.data);
+  }
+  // saved blocks: add the ones a teacher doesn't have yet (and hasn't deleted)
+  const removed=new Set(m.removedStarterBlocks||[]);
+  for(const b of S.blocks)if(!lsGet(PFX+'blocks/'+b.id)&&!removed.has(b.id))putDoc('blocks/'+b.id,b.data);
+  m.starter=STARTER_VERSION;if(!m.installedAt)m.installedAt=Date.now();setMeta(m);
+  return true;
+}
+// remember deleted starter blocks so updates don't bring them back
+const _deleteClass=deleteClass;
+deleteClass=async function(id){
+  if(BANK[id]&&starter().blocks.some(b=>b.id===id)){const m=getMeta();(m.removedStarterBlocks=m.removedStarterBlocks||[]).push(id);setMeta(m);}
+  return _deleteClass(id);
+};
+
+/* ---------- welcome, settings, backup, feedback ---------- */
+function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+function welcomeHTML(){
+  const m=getMeta();if(m.welcomed)return '';
+  return `<div class="welcome"><h3>Welcome to Sculpt Sequencer</h3>
+   <p class="meta" style="margin:0">Everything you make is saved on this phone only. Nobody else can see it.</p>
+   ${isStandalone()?'':`<ol class="meta"><li>Tap the Share button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Open Sculpt from your Home Screen from now on.</li></ol>`}
+   <p class="meta" style="margin:6px 0 10px">Download a backup now and then from <b>Settings</b> so you never lose your plans or journal.</p>
+   <button class="btn sm" data-a="welcome-ok">Got it</button></div>`;
+}
+function plural(n,one,many){return n+' '+(n===1?one:(many||one+'s'));}
+function daysAgo(t){if(!t)return null;return Math.floor((Date.now()-t)/86400000);}
+function backupLine(){const d=daysAgo(getMeta().lastBackup);return d==null?'Never backed up':d===0?'Last backup: today':`Last backup: ${d} day${d>1?'s':''} ago`;}
+function collectBackup(){
+  const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX)&&k!==PFX+'meta/app')data[k.slice(PFX.length)]=JSON.parse(localStorage.getItem(k));}}catch(e){}
+  return {app:'sculpt-sequencer',version:1,exportedAt:new Date().toISOString(),data};
+}
+async function downloadBackup(){
+  const name='sculpt-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  const blob=new Blob([JSON.stringify(collectBackup())],{type:'application/json'});
+  try{
+    const file=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sculpt Sequencer backup'});}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+    const m=getMeta();m.lastBackup=Date.now();setMeta(m);drawSheet();toast('Backup saved');
+  }catch(e){if(e&&e.name==='AbortError')return;toast('Couldn’t save the backup. Try again.');}
+}
+function restoreBackup(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    let b;try{b=JSON.parse(r.result);}catch(e){toast('That file isn’t a Sculpt Sequencer backup.');return;}
+    if(!b||b.app!=='sculpt-sequencer'||!b.data){toast('That file isn’t a Sculpt Sequencer backup.');return;}
+    const st=topSheet();st.pending=b;drawSheet();
+  };
+  r.readAsText(file);
+}
+function settingsHTML(st){
+  const n=k=>Object.keys(k).length,taughtN=Object.values(JOURNAL).length;
+  if(st.pending){const d=st.pending.data,c=k=>Object.keys(d).filter(x=>x.startsWith(k+'/')).length;
+    return head('Restore backup','Cancel')+`<p>This backup from <b>${esc(new Date(st.pending.exportedAt).toLocaleDateString())}</b> has ${plural(c('classes'),'class plan')}, ${plural(c('blocks'),'saved block')} and ${plural(c('journal'),'journal entry','journal entries')}.</p>
+    <p class="meta">Restoring replaces everything currently on this phone with the backup.</p>
+    <button class="btn full" data-a="restore-go">${st.confirm?'Tap again to replace everything':'Restore this backup'}</button>`;}
+  if(st.fb)return feedbackHTML(st);
+  return head('Settings','Done')+`
+  <div class="setrow"><h4>Back up</h4><p class="meta">${backupLine()}. You have ${plural(n(CLASSES),'class plan')}, ${plural(n(BANK),'saved block')} and ${plural(taughtN,'journal entry','journal entries')} on this phone.</p>
+    <div class="row"><button class="btn" data-a="backup">Download backup</button><label class="btn ghost" style="cursor:pointer">Restore from file<input type="file" accept="application/json,.json" data-in="restorefile" hidden></label></div></div>
+  <div class="setrow"><h4>Send feedback to Emma</h4><p class="meta">Ideas, bugs, or something you love.</p><button class="btn ghost" data-a="fb-open">Write feedback</button></div>
+  <div class="setrow"><h4>Starter content</h4><p class="meta">Brings back any starter blocks or library moves you removed, and resets the class template to the original. Your own plans and journal aren’t touched.</p><button class="btn ghost" data-a="starter-reset">${st.confirm?'Tap again to restore':'Restore starter content'}</button></div>
+  <div class="setrow"><h4>Add to Home Screen</h4><p class="meta">${isStandalone()?'You’re using the Home Screen app. You’re all set.':'In Safari, tap Share, then Add to Home Screen. Your data is safest when you use the app from there.'}</p></div>
+  <p class="meta" style="margin-top:14px">Sculpt Sequencer ${APP_VERSION}. Your plans and journal are stored only on this device.</p>`;
+}
+const FBKINDS=['Idea','Something’s broken','Love it','Other'];
+function feedbackHTML(st){
+  const f=st.fb;
+  if(f.sent)return head('Thank you','Done')+'<p>Your feedback is on its way to Emma.</p>';
+  return head('Send feedback','Cancel')+`
+   <div class="fbkind">${FBKINDS.map(k=>`<button class="tog" data-a="fb-kind" data-v="${esc(k)}" aria-pressed="${f.kind===k}">${esc(k)}</button>`).join('')}</div>
+   <label class="field"><span class="lbl">Message</span><textarea data-in="fb-msg" rows="5" placeholder="What’s on your mind?">${esc(f.message||'')}</textarea></label>
+   <label class="field"><span class="lbl">Your name (optional)</span><input type="text" data-in="fb-name" value="${esc(f.name||'')}"></label>
+   <label class="field"><span class="lbl">Email, if you’d like a reply (optional)</span><input type="text" inputmode="email" data-in="fb-email" value="${esc(f.email||'')}"></label>
+   <button class="btn full" data-a="fb-send" ${f.sending?'disabled':''}>${f.sending?'Sending…':'Send'}</button>`;
+}
+Object.assign(ACT,{
+  'welcome-ok'(){const m=getMeta();m.welcomed=true;setMeta(m);render();},
+  settings(){pushSheet({type:'settings',confirm:false,html(){return settingsHTML(this);}});},
+  backup(){downloadBackup();},
+  'restore-go'(){
+    const st=topSheet();if(!st.confirm){st.confirm=true;drawSheet();return;}
+    const keep=getMeta();
+    try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));for(const k of ks)if(k&&k.startsWith(PFX)&&k!==PFX+'meta/app')localStorage.removeItem(k);}catch(e){}
+    for(const [path,body] of Object.entries(st.pending.data))putDoc(path,body);
+    keep.starter=0;setMeta(keep);applyStarter();loadAll();
+    stack.length=0;drawSheet();view='home';render();toast('Backup restored');
+  },
+  'starter-reset'(){
+    const st=topSheet();if(!st.confirm){st.confirm=true;drawSheet();return;}
+    const m=getMeta();m.removedStarterBlocks=[];m.starter=0;setMeta(m);
+    const S=starter();for(const c of S.classes)if(c.data.base)putDoc('classes/'+c.id,c.data);
+    applyStarter(true);loadAll();stack.length=0;drawSheet();render();toast('Starter content restored');
+  },
+  'fb-open'(){topSheet().fb={kind:'Idea'};drawSheet(true);},
+  'fb-kind'(d){topSheet().fb.kind=d.v;drawSheet();},
+  async 'fb-send'(){
+    const st=topSheet(),f=st.fb;if(!(f.message||'').trim()){toast('Write a message first');return;}
+    f.sending=true;drawSheet();
+    const body=new URLSearchParams({'form-name':'feedback',name:f.name||'',email:f.email||'',kind:f.kind||'',message:f.message,'app-version':APP_VERSION}).toString();
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw 0;f.sent=true;}
+    catch(e){toast('Couldn’t send. Check your connection and try again.');}
+    f.sending=false;if(topSheet()===st)drawSheet();
+  }
+});
+Object.assign(INP,{
+  'fb-msg'(v){topSheet().fb.message=v;},'fb-name'(v){topSheet().fb.name=v;},'fb-email'(v){topSheet().fb.email=v;}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.in==='restorefile'&&t.files&&t.files[0])restoreBackup(t.files[0]);});
+
+/* ---------- boot ---------- */
+(function boot(){
+  let ok=true;try{localStorage.setItem(PFX+'probe','1');localStorage.removeItem(PFX+'probe');}catch(e){ok=false;}
+  if(!ok){status='nodb';render();return;}
+  DB=LocalDB;
+  applyStarter();loadAll();
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+  status='ready';render();
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

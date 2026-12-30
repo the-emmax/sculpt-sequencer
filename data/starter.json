@@ -1,0 +1,3639 @@
+{
+ "library": {
+  "exercises": [
+   {
+    "anchors": [
+     "chair",
+     "revwar",
+     "low-boat-7wl0"
+    ],
+    "id": "squat",
+    "muscles": [
+     "quads",
+     "glutes"
+    ],
+    "name": "Squat",
+    "sections": [
+     "sq1",
+     "sq2",
+     "sunBp"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair",
+     "revwar"
+    ],
+    "id": "narrowsquat",
+    "muscles": [
+     "quads",
+     "glutes"
+    ],
+    "name": "Narrow Squat",
+    "sections": [
+     "sculpt",
+     "sq2"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "horse",
+     "chair"
+    ],
+    "id": "sumosquat",
+    "muscles": [
+     "glutes",
+     "adductors",
+     "quads"
+    ],
+    "name": "Sumo Squat",
+    "sections": [
+     "sq2",
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "9090"
+    ],
+    "id": "squatabd",
+    "muscles": [
+     "glutes",
+     "abductors"
+    ],
+    "name": "Squat with Lateral Leg Raise",
+    "sections": [
+     "sq2"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "horse"
+    ],
+    "id": "squatheel",
+    "muscles": [
+     "quads",
+     "calves"
+    ],
+    "name": "Squat with Heel Raise",
+    "sections": [
+     "sq2"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "chairtwist"
+    ],
+    "id": "squattwist",
+    "muscles": [
+     "quads",
+     "obliques"
+    ],
+    "name": "Squat with Twist",
+    "sections": [
+     "sq2"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair"
+    ],
+    "id": "chairpulse",
+    "muscles": [
+     "quads",
+     "glutes"
+    ],
+    "name": "Chair Pulse",
+    "sections": [
+     "sunBp",
+     "sq1"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair",
+     "kneeling-lunge-fy8a",
+     "kneeling",
+     "plank",
+     "revwar"
+    ],
+    "id": "curtsy",
+    "muscles": [
+     "glutes",
+     "quads"
+    ],
+    "name": "Curtsy Lunge",
+    "sections": [
+     "sculpt",
+     "sq2",
+     "sq1"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "crescent"
+    ],
+    "id": "reverselunge",
+    "muscles": [
+     "glutes",
+     "quads"
+    ],
+    "name": "Reverse Lunge",
+    "sections": [
+     "sculpt",
+     "sq2"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "lateral"
+    ],
+    "id": "laterallungepulse",
+    "muscles": [
+     "adductors",
+     "glutes"
+    ],
+    "name": "Lateral Lunge Pulse",
+    "sections": [
+     "sunBp",
+     "sq2"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "9090",
+     "crescent",
+     "kneeling-lunge-fy8a",
+     "slm",
+     "crescentair"
+    ],
+    "id": "9090pulse",
+    "muscles": [
+     "quads",
+     "glutes"
+    ],
+    "name": "90-90 Lunge",
+    "sections": [
+     "sculpt",
+     "sunBp",
+     "core",
+     "sq1"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "w3",
+     "9090",
+     "kneeling-lunge-fy8a",
+     "crescentair"
+    ],
+    "id": "w3hinge",
+    "muscles": [
+     "hamstrings",
+     "glutes"
+    ],
+    "name": "Warrior 3 to 90-90 Hinge",
+    "sections": [
+     "sculpt",
+     "core",
+     "sq1"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "w3"
+    ],
+    "id": "backlegpulse",
+    "muscles": [
+     "glutes"
+    ],
+    "name": "Back-Leg Lift Pulse",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "mountain",
+     "horse"
+    ],
+    "id": "calfraise",
+    "muscles": [
+     "calves"
+    ],
+    "name": "Calf Raise",
+    "sections": [
+     "sq2"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "mountain"
+    ],
+    "id": "aroundworld",
+    "muscles": [
+     "shoulders"
+    ],
+    "name": "Around the World",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "mountain",
+     "kneeling"
+    ],
+    "id": "servers",
+    "muscles": [
+     "shoulders",
+     "biceps"
+    ],
+    "name": "Servers",
+    "sections": [
+     "sculpt",
+     "bicep"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "crescentair",
+     "crescent"
+    ],
+    "id": "tricepkick",
+    "muscles": [
+     "triceps"
+    ],
+    "name": "Triceps Kickback",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "chair",
+     "mountain",
+     "crescent",
+     "kneeling"
+    ],
+    "id": "overheadtri",
+    "muscles": [
+     "triceps"
+    ],
+    "name": "Overhead Triceps Extension",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "crescentair",
+     "crescent",
+     "chairair"
+    ],
+    "id": "narrowrow",
+    "muscles": [
+     "back",
+     "biceps"
+    ],
+    "name": "Narrow Row",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "crescentair",
+     "crescent"
+    ],
+    "id": "widerow",
+    "muscles": [
+     "upper back",
+     "rear delts"
+    ],
+    "name": "Wide Row",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "lateral",
+     "star",
+     "mountain"
+    ],
+    "id": "uprightrow",
+    "muscles": [
+     "shoulders",
+     "traps"
+    ],
+    "name": "Upright Row",
+    "sections": [
+     "sculpt",
+     "sunBp"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "mountain",
+     "9090",
+     "crescent",
+     "chair",
+     "kneeling",
+     "heelsit",
+     "slm"
+    ],
+    "id": "bicepcurl",
+    "muscles": [
+     "biceps"
+    ],
+    "name": "Biceps Curl",
+    "sections": [
+     "bicep",
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "mountain",
+     "9090",
+     "crescent",
+     "kneeling",
+     "heelsit"
+    ],
+    "id": "hammercurl",
+    "muscles": [
+     "biceps",
+     "forearms"
+    ],
+    "name": "Hammer Curl",
+    "sections": [
+     "bicep",
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "mountain",
+     "kneeling",
+     "heelsit"
+    ],
+    "id": "widecurl",
+    "muscles": [
+     "biceps"
+    ],
+    "name": "Wide-Arm Biceps Curl",
+    "sections": [
+     "bicep"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "slm",
+     "mountain",
+     "w2",
+     "chair",
+     "kneeling",
+     "crescent",
+     "9090",
+     "revwar"
+    ],
+    "id": "shoulderpress",
+    "muscles": [
+     "shoulders",
+     "triceps"
+    ],
+    "name": "Shoulder Press",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "slm",
+     "mountain",
+     "supine",
+     "sideplank"
+    ],
+    "id": "wideshoulder",
+    "muscles": [
+     "shoulders"
+    ],
+    "name": "Wide Shoulder Press",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "w2",
+     "mountain",
+     "slm",
+     "kneeling",
+     "crescent"
+    ],
+    "id": "lateralraise",
+    "muscles": [
+     "shoulders"
+    ],
+    "name": "Lateral Raise",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "mountain",
+     "chair",
+     "crescent"
+    ],
+    "id": "frontraise",
+    "muscles": [
+     "shoulders"
+    ],
+    "name": "Front Raise",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "w2"
+    ],
+    "id": "rotatorcuff",
+    "muscles": [
+     "rotator cuff"
+    ],
+    "name": "Rotator Cuff Slides",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "w2",
+     "horse",
+     "9090",
+     "kneeling"
+    ],
+    "id": "obliquedip",
+    "muscles": [
+     "obliques"
+    ],
+    "name": "Oblique Dips",
+    "sections": [
+     "sculpt",
+     "core"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "w2",
+     "horse",
+     "kneeling",
+     "slm",
+     "9090"
+    ],
+    "id": "obliquetwist",
+    "muscles": [
+     "obliques"
+    ],
+    "name": "Oblique Twist",
+    "sections": [
+     "sculpt",
+     "core"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "3leg",
+     "plank",
+     "tabletop",
+     "revwar"
+    ],
+    "id": "obliquecrunch",
+    "muscles": [
+     "obliques"
+    ],
+    "name": "Oblique Crunch",
+    "sections": [
+     "sculpt",
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "kneelingplank",
+     "kneeling"
+    ],
+    "id": "pushup",
+    "muscles": [
+     "chest",
+     "triceps"
+    ],
+    "name": "Wide-Arm Push-up",
+    "sections": [
+     "bicep"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "kneelingplank",
+     "kneeling"
+    ],
+    "id": "narrowpushup",
+    "muscles": [
+     "triceps",
+     "chest"
+    ],
+    "name": "Narrow Push-up",
+    "sections": [
+     "bicep"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "sideplank"
+    ],
+    "id": "renegaderow",
+    "muscles": [
+     "back",
+     "core"
+    ],
+    "name": "Renegade Row",
+    "sections": [
+     "bicep",
+     "core"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "supine",
+     "bridge",
+     "slm"
+    ],
+    "id": "chestpress",
+    "muscles": [
+     "chest",
+     "triceps"
+    ],
+    "name": "Chest Press",
+    "sections": [
+     "gc",
+     "sculpt"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "supine",
+     "bridge"
+    ],
+    "id": "chestfly",
+    "muscles": [
+     "chest"
+    ],
+    "name": "Chest Fly",
+    "sections": [
+     "gc"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "supine",
+     "bridge"
+    ],
+    "id": "skullcrusher",
+    "muscles": [
+     "triceps"
+    ],
+    "name": "Skull Crusher",
+    "sections": [
+     "gc"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "supine",
+     "bridge",
+     "tabletop"
+    ],
+    "id": "pullover",
+    "muscles": [
+     "lats",
+     "core"
+    ],
+    "name": "Pullover",
+    "sections": [
+     "gc",
+     "core"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "bridge",
+     "sideplank",
+     "lounging-lizard-n37x",
+     "plank"
+    ],
+    "id": "hiplift",
+    "muscles": [
+     "glutes",
+     "hamstrings"
+    ],
+    "name": "Hip Lift",
+    "sections": [
+     "gc",
+     "sculpt",
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "bridge"
+    ],
+    "id": "butterflybridge",
+    "muscles": [
+     "glutes",
+     "abductors"
+    ],
+    "name": "Butterfly Bridge",
+    "sections": [
+     "gc"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "bridge",
+     "supine"
+    ],
+    "id": "singlelegbridge",
+    "muscles": [
+     "glutes",
+     "hamstrings"
+    ],
+    "name": "Single-Leg Bridge",
+    "sections": [
+     "gc",
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "mountain"
+    ],
+    "id": "jumprope",
+    "muscles": [
+     "calves",
+     "cardio"
+    ],
+    "name": "Jump Rope",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "mountain",
+     "star"
+    ],
+    "id": "jacks",
+    "muscles": [
+     "cardio"
+    ],
+    "name": "Jumping Jacks",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair"
+    ],
+    "id": "quickfeet",
+    "muscles": [
+     "cardio"
+    ],
+    "name": "Quick Feet",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair"
+    ],
+    "id": "skaters",
+    "muscles": [
+     "glutes",
+     "cardio"
+    ],
+    "name": "Skaters",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "mountain"
+    ],
+    "id": "highknees",
+    "muscles": [
+     "hip flexors",
+     "cardio"
+    ],
+    "name": "High Knees",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair",
+     "revwar"
+    ],
+    "id": "squatjump",
+    "muscles": [
+     "quads",
+     "glutes",
+     "cardio"
+    ],
+    "name": "Squat Jump",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "revwar"
+    ],
+    "id": "planktoetaps",
+    "muscles": [
+     "core",
+     "cardio"
+    ],
+    "name": "Plank Toe Taps",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank"
+    ],
+    "id": "plankjacks",
+    "muscles": [
+     "core",
+     "cardio"
+    ],
+    "name": "Plank Jacks",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "revwar"
+    ],
+    "id": "mountainclimbers",
+    "muscles": [
+     "core",
+     "cardio"
+    ],
+    "name": "Mountain Climbers",
+    "sections": [
+     "cardio",
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank"
+    ],
+    "id": "shouldertaps",
+    "muscles": [
+     "core",
+     "shoulders"
+    ],
+    "name": "Plank Shoulder Taps",
+    "sections": [
+     "cardio",
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "chair",
+     "revwar"
+    ],
+    "id": "lowburpee",
+    "muscles": [
+     "full body",
+     "cardio"
+    ],
+    "name": "Low Burpee",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "chair"
+    ],
+    "id": "burpee",
+    "muscles": [
+     "full body",
+     "cardio"
+    ],
+    "name": "Burpee",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "supine",
+     "reclinedbound"
+    ],
+    "id": "crunch",
+    "muscles": [
+     "abs"
+    ],
+    "name": "Crunch",
+    "sections": [
+     "core",
+     "int",
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "supine"
+    ],
+    "id": "bicycle",
+    "muscles": [
+     "obliques",
+     "abs"
+    ],
+    "name": "Bicycle Twists",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "supine",
+     "bridge",
+     "tabletop"
+    ],
+    "id": "deadbug",
+    "muscles": [
+     "deep core"
+    ],
+    "name": "Dead Bug",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "supine"
+    ],
+    "id": "cherrypicker",
+    "muscles": [
+     "abs",
+     "obliques"
+    ],
+    "name": "Cherry Pickers",
+    "sections": [
+     "core"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "supine",
+     "lutw",
+     "low-boat-7wl0",
+     "bridge",
+     "tabletop"
+    ],
+    "id": "leglower",
+    "muscles": [
+     "lower abs"
+    ],
+    "name": "Leg Lowers",
+    "sections": [
+     "core",
+     "gc"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "lutw",
+     "supine"
+    ],
+    "id": "lutwcrunch",
+    "muscles": [
+     "abs"
+    ],
+    "name": "Legs-Up Crunch",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "boat",
+     "supine"
+    ],
+    "id": "russiantwist",
+    "muscles": [
+     "obliques"
+    ],
+    "name": "Russian Twist",
+    "sections": [
+     "core"
+    ],
+    "weights": true
+   },
+   {
+    "anchors": [
+     "supine",
+     "low-boat-7wl0"
+    ],
+    "id": "hollowhold",
+    "muscles": [
+     "abs"
+    ],
+    "name": "Hollow Hold",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank",
+     "forearmplank"
+    ],
+    "id": "plankhold",
+    "muscles": [
+     "core",
+     "shoulders"
+    ],
+    "name": "Plank Hold",
+    "sections": [
+     "core",
+     "int"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "revwar"
+    ],
+    "id": "plank-walk-outs-t8j6",
+    "muscles": [],
+    "name": "Plank Walk Outs",
+    "sections": [
+     "cardio"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "9090"
+    ],
+    "id": "woodchopper-ke6z",
+    "muscles": [],
+    "name": "Woodchopper",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "w2",
+     "extside"
+    ],
+    "id": "bow-and-arrow-6k3h",
+    "muscles": [],
+    "name": "Bow and Arrow",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "9090"
+    ],
+    "id": "kick-through-k5ga",
+    "muscles": [],
+    "name": "Kick Through",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "9090"
+    ],
+    "id": "lunge-to-kick-hquv",
+    "muscles": [],
+    "name": "Lunge to Kick",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "tabletop"
+    ],
+    "id": "donkey-kicks-gaqo",
+    "muscles": [],
+    "name": "Donkey Kicks",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "tabletop"
+    ],
+    "id": "fire-hydrants-ru7k",
+    "muscles": [],
+    "name": "Fire Hydrants",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "supine"
+    ],
+    "id": "seated-oblique-rows-8n5c",
+    "muscles": [],
+    "name": "Seated Oblique Rows",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "supine"
+    ],
+    "id": "full-body-rollups-cykn",
+    "muscles": [],
+    "name": "Full Body Rollups",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "kneeling"
+    ],
+    "id": "wide-servers-v252",
+    "muscles": [],
+    "name": "Wide Servers",
+    "sections": [
+     "bicep"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "kneeling"
+    ],
+    "id": "high-bicep-curl-lozp",
+    "muscles": [],
+    "name": "High Bicep Curl",
+    "sections": [
+     "bicep"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "kneeling"
+    ],
+    "id": "high-wide-bicep-curl-0lhe",
+    "muscles": [],
+    "name": "High Wide Bicep Curl",
+    "sections": [
+     "bicep"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "tabletop"
+    ],
+    "id": "rainbow-leg-lifts-fykq",
+    "muscles": [],
+    "name": "Rainbow Leg Lifts",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "bear"
+    ],
+    "id": "bear-twists-ko8x",
+    "muscles": [],
+    "name": "Bear Twists",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "birddog",
+     "tabletop"
+    ],
+    "id": "pilates-pushups-ofe6",
+    "muscles": [],
+    "name": "Pilates Pushups",
+    "sections": [
+     "int"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "knee-raise-u8d0",
+    "muscles": [],
+    "name": "Knee Raise",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "heel-raise-r8md",
+    "muscles": [],
+    "name": "Heel Raise",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank"
+    ],
+    "id": "knee-taps-34vn",
+    "muscles": [],
+    "name": "Knee Taps",
+    "sections": [
+     "sunA",
+     "sunB",
+     "sculpt",
+     "sq2"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "lowlunge",
+     "crescentair"
+    ],
+    "id": "shiva-squat-h8dp",
+    "muscles": [],
+    "name": "Shiva Squat",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "slm",
+     "w2"
+    ],
+    "id": "side-lunge-a0tf",
+    "muscles": [],
+    "name": "Side Lunge",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "punch-7kkm",
+    "muscles": [],
+    "name": "Punch",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "hamstring-extension-c1n1",
+    "muscles": [],
+    "name": "Hamstring Extension",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "sideplank"
+    ],
+    "id": "needle-threads-vmp8",
+    "muscles": [],
+    "name": "Needle Threads",
+    "sections": [
+     "sculpt",
+     "sq2"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank"
+    ],
+    "id": "bear-walks-1518",
+    "muscles": [],
+    "name": "Bear Walks",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "clamshell-lyj0",
+    "muscles": [],
+    "name": "Clamshell",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "sideplank",
+     "revwar"
+    ],
+    "id": "lateral-leg-raise-vkoh",
+    "muscles": [],
+    "name": "Lateral Leg Raise",
+    "sections": [
+     "sq1",
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "sideplank",
+     "kneeling-lunge-fy8a"
+    ],
+    "id": "windmill-cevh",
+    "muscles": [],
+    "name": "Windmill",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "sideplank"
+    ],
+    "id": "oblique-pushup-d4cm",
+    "muscles": [],
+    "name": "Oblique Pushup",
+    "sections": [
+     "sq2"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "slm"
+    ],
+    "id": "single-leg-mountain-knee-raise-ibrr",
+    "muscles": [],
+    "name": "Single Leg Mountain Knee Raise",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "tabletop"
+    ],
+    "id": "tabletop-shiva-t8a3",
+    "muscles": [],
+    "name": "Tabletop Shiva",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "tricep-pushup-xdri",
+    "muscles": [],
+    "name": "Tricep Pushup",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair",
+     "9090",
+     "slm",
+     "revwar"
+    ],
+    "id": "step-back-lunge-ydum",
+    "muscles": [],
+    "name": "Step Back Lunge",
+    "sections": [
+     "sq2",
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "chair",
+     "crescentair",
+     "lowlunge",
+     "slm"
+    ],
+    "id": "warrior-3-leg-lift-avb2",
+    "muscles": [],
+    "name": "Warrior 3 Leg Lift",
+    "sections": [
+     "sq2",
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "9090",
+     "slm"
+    ],
+    "id": "kickstand-single-leg-rdl-pcsy",
+    "muscles": [],
+    "name": "Kickstand Single Leg RDL",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "pushup-lrj0",
+    "muscles": [],
+    "name": "Pushup",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "down-dog-reload-ho3d",
+    "muscles": [],
+    "name": "Down Dog Reload",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "bridge",
+     "tabletop"
+    ],
+    "id": "glute-bridge-glm1",
+    "muscles": [],
+    "name": "Glute Bridge",
+    "sections": [
+     "sculpt",
+     "gc"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "narrow-chest-press-qdsk",
+    "muscles": [],
+    "name": "Narrow chest press",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "book-arms-xr5f",
+    "muscles": [],
+    "name": "Book Arms",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "9090",
+     "crescent"
+    ],
+    "id": "good-mornings-y7lq",
+    "muscles": [],
+    "name": "Good Mornings",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "plank"
+    ],
+    "id": "hip-twist-a9g8",
+    "muscles": [],
+    "name": "Hip Twist",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "tabletop"
+    ],
+    "id": "leg-extension-alxi",
+    "muscles": [],
+    "name": "Leg extension",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "bridge",
+     "revwar"
+    ],
+    "id": "toe-tap-1n69",
+    "muscles": [],
+    "name": "Toe tap",
+    "sections": [
+     "gc",
+     "sq2"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "boat-0l2h",
+    "muscles": [],
+    "name": "Boat",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "horse"
+    ],
+    "id": "kettlebell-swing-t7j0",
+    "muscles": [],
+    "name": "Kettlebell Swing",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "cross-body-straight-arm-raise-z019",
+    "muscles": [],
+    "name": "Cross Body Straight Arm Raise",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "gate-dj6g"
+    ],
+    "id": "gate-lowers-dx99",
+    "muscles": [],
+    "name": "Gate Lowers",
+    "sections": [
+     "core"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "overhead-press-rfye",
+    "muscles": [],
+    "name": "Overhead Press",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [
+     "sideplank"
+    ],
+    "id": "side-plank-lower-leg-lift-h6pq",
+    "muscles": [],
+    "name": "Side Plank Lower Leg Lift",
+    "sections": [
+     "sculpt"
+    ],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "hinge-ekxa",
+    "muscles": [],
+    "name": "Hinge",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "butterfly-knees-mrcq",
+    "muscles": [],
+    "name": "Butterfly Knees",
+    "sections": [],
+    "weights": false
+   },
+   {
+    "anchors": [],
+    "id": "three-legged-dog-aq39",
+    "muscles": [],
+    "name": "Three legged dog",
+    "sections": [],
+    "weights": false
+   }
+  ],
+  "poses": [
+   {
+    "id": "9090",
+    "name": "90-90 Lunge",
+    "next": [
+     "crescent",
+     "w3",
+     "lowlunge",
+     "slm"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt",
+     "sq2",
+     "sunB",
+     "sq1"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "childs",
+    "name": "Child's Pose",
+    "next": [
+     "tabletop",
+     "kneeling",
+     "side-stretch-h11d"
+    ],
+    "sections": [
+     "int",
+     "surr"
+    ],
+    "sk": "Balasana"
+   },
+   {
+    "id": "tabletop",
+    "name": "Tabletop",
+    "next": [
+     "cow",
+     "cat",
+     "thread",
+     "birddog",
+     "bear",
+     "downdog",
+     "plank",
+     "kneeling",
+     "kneelingplank",
+     "3leg",
+     "kneeling-lunge-fy8a",
+     "sideplank"
+    ],
+    "sections": [
+     "int",
+     "bicep"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "cow",
+    "name": "Cow",
+    "next": [
+     "cat"
+    ],
+    "sections": [
+     "int"
+    ],
+    "sk": "Bitilasana"
+   },
+   {
+    "id": "cat",
+    "name": "Cat",
+    "next": [
+     "cow",
+     "tabletop"
+    ],
+    "sections": [
+     "int"
+    ],
+    "sk": "Marjaryasana"
+   },
+   {
+    "id": "thread",
+    "name": "Thread the Needle",
+    "next": [
+     "tabletop"
+    ],
+    "sections": [
+     "int",
+     "surr"
+    ],
+    "sk": "Parsva Balasana"
+   },
+   {
+    "id": "birddog",
+    "name": "Bird Dog",
+    "next": [
+     "tabletop",
+     "sideplank"
+    ],
+    "sections": [
+     "int",
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "bear",
+    "name": "Bear",
+    "next": [
+     "plank",
+     "downdog"
+    ],
+    "sections": [
+     "int",
+     "core",
+     "cardio",
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "puppy",
+    "name": "Puppy Pose",
+    "next": [
+     "childs",
+     "tabletop"
+    ],
+    "sections": [
+     "int",
+     "surr"
+    ],
+    "sk": "Uttana Shishosana"
+   },
+   {
+    "id": "downdog",
+    "name": "Down Dog",
+    "next": [
+     "3leg",
+     "fold",
+     "plank",
+     "ragdoll",
+     "lowlunge"
+    ],
+    "sections": [
+     "int",
+     "sunA",
+     "sunB",
+     "sculpt"
+    ],
+    "sk": "Adho Mukha Svanasana"
+   },
+   {
+    "id": "ragdoll",
+    "name": "Ragdoll",
+    "next": [
+     "mountain",
+     "fold"
+    ],
+    "sections": [
+     "int"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "attention",
+    "name": "Stand at Attention",
+    "next": [
+     "mountain"
+    ],
+    "sections": [
+     "sunA",
+     "int"
+    ],
+    "sk": "Samasthiti"
+   },
+   {
+    "id": "mountain",
+    "name": "Mountain",
+    "next": [
+     "fold",
+     "chair",
+     "open-twist-qwvb",
+     "halfway",
+     "attention"
+    ],
+    "sections": [
+     "sunA",
+     "sunB",
+     "bicep",
+     "cardio"
+    ],
+    "sk": "Tadasana"
+   },
+   {
+    "id": "fold",
+    "name": "Forward Fold",
+    "next": [
+     "halfway",
+     "mountain",
+     "chair"
+    ],
+    "sections": [
+     "sunA",
+     "sunB",
+     "sunBp",
+     "sculpt",
+     "int"
+    ],
+    "sk": "Uttanasana"
+   },
+   {
+    "id": "halfway",
+    "name": "Halfway Lift",
+    "next": [
+     "fold",
+     "plank",
+     "mountain",
+     "chair"
+    ],
+    "sections": [
+     "sunA",
+     "sunB",
+     "sunBp",
+     "sculpt",
+     "int"
+    ],
+    "sk": "Ardha Uttanasana"
+   },
+   {
+    "id": "plank",
+    "name": "High Plank",
+    "next": [
+     "lowplank",
+     "downdog",
+     "sideplank",
+     "forearmplank",
+     "kneelingplank",
+     "bear"
+    ],
+    "sections": [
+     "sunA",
+     "sunB",
+     "sculpt",
+     "cardio",
+     "core",
+     "bicep",
+     "sq2"
+    ],
+    "sk": "Phalakasana"
+   },
+   {
+    "id": "lowplank",
+    "name": "Low Plank",
+    "next": [
+     "updog",
+     "cobra"
+    ],
+    "sections": [
+     "sunA",
+     "sunB",
+     "sculpt"
+    ],
+    "sk": "Chaturanga Dandasana"
+   },
+   {
+    "id": "updog",
+    "name": "Up Dog",
+    "next": [
+     "downdog"
+    ],
+    "sections": [
+     "sunA",
+     "sunB",
+     "sculpt"
+    ],
+    "sk": "Urdhva Mukha Svanasana"
+   },
+   {
+    "id": "cobra",
+    "name": "Cobra",
+    "next": [
+     "downdog",
+     "childs"
+    ],
+    "sections": [
+     "sunA",
+     "surr"
+    ],
+    "sk": "Bhujangasana"
+   },
+   {
+    "id": "chair",
+    "name": "Chair",
+    "next": [
+     "chairair",
+     "chairtwist",
+     "fold",
+     "mountain",
+     "crescent",
+     "3leg"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt",
+     "sq1",
+     "sq2"
+    ],
+    "sk": "Utkatasana"
+   },
+   {
+    "id": "chairair",
+    "name": "Chair with Airplane Arms",
+    "next": [
+     "chair",
+     "slm",
+     "crescentair"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "chairtwist",
+    "name": "Twisted Chair",
+    "next": [
+     "chair"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt",
+     "sq2"
+    ],
+    "sk": "Parivrtta Utkatasana"
+   },
+   {
+    "id": "3leg",
+    "name": "Three-Legged Dog",
+    "next": [
+     "lowlunge",
+     "crescent",
+     "downdog"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Eka Pada Adho Mukha Svanasana"
+   },
+   {
+    "id": "lowlunge",
+    "name": "Low Lunge",
+    "next": [
+     "crescent",
+     "lizard",
+     "halfsplits"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "crescent",
+    "name": "Crescent Lunge",
+    "next": [
+     "crescentair",
+     "w2",
+     "9090",
+     "revcrescent",
+     "w3",
+     "slm"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Anjaneyasana"
+   },
+   {
+    "id": "crescentair",
+    "name": "Crescent with Airplane Arms",
+    "next": [
+     "crescent",
+     "slm",
+     "w3",
+     "9090"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "slm",
+    "name": "Single-Leg Mountain",
+    "next": [
+     "crescentair",
+     "tree",
+     "w3",
+     "w2",
+     "horse",
+     "9090"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt",
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "w3",
+    "name": "Warrior 3",
+    "next": [
+     "9090",
+     "crescentair",
+     "halfmoon",
+     "slm"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Virabhadrasana III"
+   },
+   {
+    "id": "w2",
+    "name": "Warrior 2",
+    "next": [
+     "revwar",
+     "star",
+     "extside",
+     "triangle"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Virabhadrasana II"
+   },
+   {
+    "id": "revwar",
+    "name": "Reverse Warrior",
+    "next": [
+     "w2",
+     "plank",
+     "revcrescent",
+     "tabletop",
+     "9090"
+    ],
+    "sections": [
+     "sunB",
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Viparita Virabhadrasana"
+   },
+   {
+    "id": "star",
+    "name": "Star",
+    "next": [
+     "horse",
+     "w2"
+    ],
+    "sections": [
+     "sculpt",
+     "sq2",
+     "cardio",
+     "sunB"
+    ],
+    "sk": "Utthita Tadasana"
+   },
+   {
+    "id": "horse",
+    "name": "Horse",
+    "next": [
+     "star",
+     "malasana",
+     "w2"
+    ],
+    "sections": [
+     "sculpt",
+     "sq2",
+     "sunB"
+    ],
+    "sk": "Utkata Konasana"
+   },
+   {
+    "id": "extside",
+    "name": "Extended Side Angle",
+    "next": [
+     "revwar",
+     "w2",
+     "sideplank"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt",
+     "sunB"
+    ],
+    "sk": "Utthita Parsvakonasana"
+   },
+   {
+    "id": "triangle",
+    "name": "Triangle",
+    "next": [
+     "halfmoon",
+     "w2"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Utthita Trikonasana"
+   },
+   {
+    "id": "halfmoon",
+    "name": "Half Moon",
+    "next": [
+     "w3"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt"
+    ],
+    "sk": "Ardha Chandrasana"
+   },
+   {
+    "id": "revcrescent",
+    "name": "Twisted Crescent",
+    "next": [
+     "crescent"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt",
+     "sunB"
+    ],
+    "sk": "Parivrtta Anjaneyasana"
+   },
+   {
+    "id": "lateral",
+    "name": "Lateral Lunge",
+    "next": [
+     "star",
+     "malasana"
+    ],
+    "sections": [
+     "sunBp",
+     "sq2",
+     "sculpt"
+    ],
+    "sk": "Skandasana"
+   },
+   {
+    "id": "malasana",
+    "name": "Garland",
+    "next": [
+     "fold"
+    ],
+    "sections": [
+     "sq2",
+     "surr"
+    ],
+    "sk": "Malasana"
+   },
+   {
+    "id": "tree",
+    "name": "Tree",
+    "next": [
+     "mountain"
+    ],
+    "sections": [
+     "sunBp"
+    ],
+    "sk": "Vrksasana"
+   },
+   {
+    "id": "sideplank",
+    "name": "Side Plank",
+    "next": [
+     "plank",
+     "kneeling-lunge-fy8a",
+     "lounging-lizard-n37x",
+     "supine",
+     "gate-dj6g"
+    ],
+    "sections": [
+     "sunBp",
+     "sculpt",
+     "core",
+     "sq2"
+    ],
+    "sk": "Vasisthasana"
+   },
+   {
+    "id": "forearmplank",
+    "name": "Forearm Plank",
+    "next": [
+     "plank",
+     "childs"
+    ],
+    "sections": [
+     "core",
+     "cardio"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "boat",
+    "name": "Boat",
+    "next": [
+     "supine",
+     "low-boat-7wl0"
+    ],
+    "sections": [
+     "core"
+    ],
+    "sk": "Navasana"
+   },
+   {
+    "id": "supine",
+    "name": "Lying on Back",
+    "next": [
+     "bridge",
+     "happybaby",
+     "fig4",
+     "9090",
+     "tabletop",
+     "boat",
+     "sideplank"
+    ],
+    "sections": [
+     "gc",
+     "core",
+     "surr",
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "bridge",
+    "name": "Bridge",
+    "next": [
+     "supine"
+    ],
+    "sections": [
+     "gc",
+     "surr",
+     "sculpt"
+    ],
+    "sk": "Setu Bandha Sarvangasana"
+   },
+   {
+    "id": "lutw",
+    "name": "Legs to Sky",
+    "next": [
+     "supine"
+    ],
+    "sections": [
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "fig4",
+    "name": "Supine Figure Four",
+    "next": [
+     "happybaby",
+     "supinetwist"
+    ],
+    "sections": [
+     "surr",
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "happybaby",
+    "name": "Happy Baby",
+    "next": [
+     "supinetwist",
+     "full-body-stretch-nge7"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": "Ananda Balasana"
+   },
+   {
+    "id": "supinetwist",
+    "name": "Supine Twist",
+    "next": [
+     "savasana"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": "Jathara Parivartanasana"
+   },
+   {
+    "id": "kneestochest",
+    "name": "Knees to Chest",
+    "next": [
+     "supinetwist"
+    ],
+    "sections": [
+     "surr",
+     "core"
+    ],
+    "sk": "Apanasana"
+   },
+   {
+    "id": "pigeon",
+    "name": "Pigeon",
+    "next": [
+     "downdog"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": "Eka Pada Rajakapotasana"
+   },
+   {
+    "id": "lizard",
+    "name": "Lizard",
+    "next": [
+     "lowlunge"
+    ],
+    "sections": [
+     "sunBp",
+     "surr"
+    ],
+    "sk": "Utthan Pristhasana"
+   },
+   {
+    "id": "halfsplits",
+    "name": "Half Splits",
+    "next": [
+     "lowlunge"
+    ],
+    "sections": [
+     "sunBp",
+     "surr"
+    ],
+    "sk": "Ardha Hanumanasana"
+   },
+   {
+    "id": "reclinedbound",
+    "name": "Reclined Bound Angle",
+    "next": [
+     "savasana"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": "Supta Baddha Konasana"
+   },
+   {
+    "id": "seatedfold",
+    "name": "Seated Forward Fold",
+    "next": [
+     "supine"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": "Paschimottanasana"
+   },
+   {
+    "id": "savasana",
+    "name": "Savasana",
+    "next": [
+     "easy"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": "Savasana"
+   },
+   {
+    "id": "easy",
+    "name": "Easy Seat",
+    "next": [
+     "seatedfold",
+     "seated-butterfly-qln4"
+    ],
+    "sections": [
+     "int",
+     "surr"
+    ],
+    "sk": "Sukhasana"
+   },
+   {
+    "id": "kneeling",
+    "name": "Tall Kneeling",
+    "next": [
+     "kneelingplank",
+     "tabletop",
+     "childs",
+     "kneeling-lunge-fy8a",
+     "plank"
+    ],
+    "sections": [
+     "bicep",
+     "int",
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "kneelingplank",
+    "name": "Kneeling Plank",
+    "next": [
+     "plank",
+     "childs",
+     "tabletop"
+    ],
+    "sections": [
+     "bicep",
+     "core",
+     "cardio"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "heelsit",
+    "name": "Seated on Heels",
+    "next": [
+     "kneeling",
+     "childs"
+    ],
+    "sections": [
+     "bicep",
+     "int",
+     "surr"
+    ],
+    "sk": "Vajrasana"
+   },
+   {
+    "id": "side-stretch-h11d",
+    "name": "Side Stretch",
+    "next": [],
+    "sections": [
+     "int"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "open-twist-qwvb",
+    "name": "Open Twist",
+    "next": [],
+    "sections": [
+     "sunA"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "low-boat-7wl0",
+    "name": "Low Boat",
+    "next": [],
+    "sections": [
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "full-body-stretch-nge7",
+    "name": "Full Body Stretch",
+    "next": [
+     "ball-f572"
+    ],
+    "sections": [
+     "surr"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "ball-f572",
+    "name": "Ball",
+    "next": [],
+    "sections": [
+     "surr"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "kneeling-lunge-fy8a",
+    "name": "Kneeling Lunge",
+    "next": [
+     "kneeling",
+     "slm"
+    ],
+    "sections": [
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "lounging-lizard-n37x",
+    "name": "Lounging Lizard",
+    "next": [
+     "lowlunge"
+    ],
+    "sections": [
+     "sculpt"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "gate-dj6g",
+    "name": "Gate",
+    "next": [
+     "sideplank"
+    ],
+    "sections": [
+     "core"
+    ],
+    "sk": ""
+   },
+   {
+    "id": "seated-butterfly-qln4",
+    "name": "Seated Butterfly",
+    "next": [],
+    "sections": [
+     "surr"
+    ],
+    "sk": ""
+   }
+  ]
+ },
+ "classes": [
+  {
+   "id": "template",
+   "data": {
+    "base": true,
+    "name": "Class template",
+    "updatedAt": 1798000000000,
+    "blocks": [
+     {
+      "id": "d7",
+      "type": "int",
+      "steps": [
+       {
+        "id": "d1",
+        "k": "pose",
+        "ref": "childs"
+       },
+       {
+        "id": "d2",
+        "k": "pose",
+        "ref": "tabletop"
+       },
+       {
+        "id": "d3",
+        "k": "pose",
+        "ref": "cow"
+       },
+       {
+        "id": "d4",
+        "k": "pose",
+        "ref": "cat"
+       },
+       {
+        "id": "d5",
+        "k": "pose",
+        "ref": "downdog"
+       },
+       {
+        "id": "d6",
+        "k": "marker",
+        "text": "Set intention"
+       }
+      ]
+     },
+     {
+      "id": "d12",
+      "type": "sunA",
+      "steps": [
+       {
+        "id": "d8",
+        "k": "pose",
+        "ref": "mountain"
+       },
+       {
+        "id": "d9",
+        "k": "pose",
+        "ref": "fold"
+       },
+       {
+        "id": "d10",
+        "k": "pose",
+        "ref": "halfway"
+       },
+       {
+        "id": "d11",
+        "k": "flow"
+       }
+      ]
+     },
+     {
+      "id": "d23",
+      "type": "sunB",
+      "steps": [
+       {
+        "id": "d13",
+        "k": "pose",
+        "ref": "chair"
+       },
+       {
+        "id": "d14",
+        "k": "pose",
+        "ref": "fold"
+       },
+       {
+        "id": "d15",
+        "k": "pose",
+        "ref": "halfway"
+       },
+       {
+        "id": "d16",
+        "k": "flow"
+       },
+       {
+        "id": "d22",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d17",
+          "k": "pose",
+          "ref": "3leg"
+         },
+         {
+          "id": "d18",
+          "k": "pose",
+          "ref": "crescent"
+         },
+         {
+          "id": "d19",
+          "k": "pose",
+          "ref": "w2"
+         },
+         {
+          "id": "d20",
+          "k": "pose",
+          "ref": "revwar"
+         },
+         {
+          "id": "d21",
+          "k": "flow"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d24",
+      "type": "bicep",
+      "steps": []
+     },
+     {
+      "id": "d25",
+      "type": "sq1",
+      "steps": []
+     },
+     {
+      "id": "d26",
+      "type": "cardio",
+      "steps": []
+     },
+     {
+      "id": "d32",
+      "type": "sculpt",
+      "steps": [
+       {
+        "id": "d31",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d27",
+          "k": "pose",
+          "ref": "chair"
+         },
+         {
+          "id": "d28",
+          "k": "pose",
+          "ref": "crescent"
+         },
+         {
+          "id": "d29",
+          "k": "pose",
+          "ref": "w2"
+         },
+         {
+          "id": "d30",
+          "k": "flow"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d33",
+      "type": "sq2",
+      "steps": []
+     },
+     {
+      "id": "d35",
+      "type": "gc",
+      "steps": [
+       {
+        "id": "d34",
+        "k": "pose",
+        "ref": "bridge"
+       }
+      ]
+     },
+     {
+      "id": "d37",
+      "type": "core",
+      "steps": [
+       {
+        "id": "d36",
+        "k": "pose",
+        "ref": "supine"
+       }
+      ]
+     },
+     {
+      "id": "d41",
+      "type": "surr",
+      "steps": [
+       {
+        "id": "d38",
+        "k": "pose",
+        "ref": "fig4"
+       },
+       {
+        "id": "d39",
+        "k": "pose",
+        "ref": "supinetwist"
+       },
+       {
+        "id": "d40",
+        "k": "pose",
+        "ref": "savasana"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-class",
+   "data": {
+    "emma": true,
+    "base": false,
+    "name": "Sample Sculpt Class",
+    "theme": "Strength in steadiness",
+    "updatedAt": 1798000000001,
+    "blocks": [
+     {
+      "id": "d52",
+      "type": "int",
+      "steps": [
+       {
+        "id": "d42",
+        "k": "pose",
+        "ref": "childs"
+       },
+       {
+        "id": "d43",
+        "k": "pose",
+        "ref": "tabletop"
+       },
+       {
+        "id": "d44",
+        "k": "pose",
+        "ref": "cow"
+       },
+       {
+        "id": "d45",
+        "k": "pose",
+        "ref": "cat"
+       },
+       {
+        "id": "d47",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d46",
+          "k": "pose",
+          "ref": "birddog"
+         }
+        ]
+       },
+       {
+        "id": "d48",
+        "k": "pose",
+        "ref": "downdog"
+       },
+       {
+        "id": "d49",
+        "k": "pose",
+        "ref": "ragdoll"
+       },
+       {
+        "id": "d50",
+        "k": "pose",
+        "ref": "mountain"
+       },
+       {
+        "id": "d51",
+        "k": "marker",
+        "text": "Set intention"
+       }
+      ]
+     },
+     {
+      "id": "d59",
+      "type": "sunA",
+      "steps": [
+       {
+        "id": "d53",
+        "k": "pose",
+        "ref": "mountain"
+       },
+       {
+        "id": "d54",
+        "k": "pose",
+        "ref": "fold"
+       },
+       {
+        "id": "d55",
+        "k": "pose",
+        "ref": "halfway"
+       },
+       {
+        "id": "d56",
+        "k": "pose",
+        "ref": "plank"
+       },
+       {
+        "id": "d57",
+        "k": "ex",
+        "ref": "knee-taps-34vn"
+       },
+       {
+        "id": "d58",
+        "k": "flow"
+       }
+      ]
+     },
+     {
+      "id": "d74",
+      "type": "sunB",
+      "steps": [
+       {
+        "id": "d60",
+        "k": "pose",
+        "ref": "chair"
+       },
+       {
+        "id": "d61",
+        "k": "pose",
+        "ref": "chairair"
+       },
+       {
+        "id": "d62",
+        "k": "pose",
+        "ref": "chair"
+       },
+       {
+        "id": "d63",
+        "k": "pose",
+        "ref": "fold"
+       },
+       {
+        "id": "d64",
+        "k": "pose",
+        "ref": "halfway"
+       },
+       {
+        "id": "d65",
+        "k": "flow"
+       },
+       {
+        "id": "d73",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d66",
+          "k": "pose",
+          "ref": "3leg"
+         },
+         {
+          "id": "d67",
+          "k": "pose",
+          "ref": "lowlunge"
+         },
+         {
+          "id": "d68",
+          "k": "pose",
+          "ref": "crescent"
+         },
+         {
+          "id": "d69",
+          "k": "pose",
+          "ref": "crescentair"
+         },
+         {
+          "id": "d70",
+          "k": "pose",
+          "ref": "w2"
+         },
+         {
+          "id": "d71",
+          "k": "pose",
+          "ref": "revwar"
+         },
+         {
+          "id": "d72",
+          "k": "flow"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d83",
+      "type": "bicep",
+      "steps": [
+       {
+        "id": "d75",
+        "k": "pose",
+        "ref": "plank"
+       },
+       {
+        "id": "d76",
+        "k": "ex",
+        "ref": "pushup"
+       },
+       {
+        "id": "d77",
+        "k": "pose",
+        "ref": "kneeling"
+       },
+       {
+        "id": "d78",
+        "k": "build",
+        "parts": [
+         {
+          "ref": "bicepcurl"
+         },
+         {
+          "ref": "hammercurl"
+         }
+        ]
+       },
+       {
+        "id": "d79",
+        "k": "pose",
+        "ref": "plank"
+       },
+       {
+        "id": "d80",
+        "k": "ex",
+        "ref": "narrowpushup"
+       },
+       {
+        "id": "d81",
+        "k": "pose",
+        "ref": "kneeling"
+       },
+       {
+        "id": "d82",
+        "k": "ex",
+        "ref": "widecurl",
+        "mods": [
+         "Pulse finisher"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d88",
+      "type": "sq1",
+      "steps": [
+       {
+        "id": "d84",
+        "k": "ex",
+        "ref": "squat",
+        "mods": [
+         "2-count"
+        ]
+       },
+       {
+        "id": "d85",
+        "k": "ex",
+        "ref": "squat",
+        "mods": [
+         "Tempo"
+        ]
+       },
+       {
+        "id": "d86",
+        "k": "ex",
+        "ref": "squat",
+        "mods": [
+         "Hold"
+        ]
+       },
+       {
+        "id": "d87",
+        "k": "ex",
+        "ref": "squat",
+        "mods": [
+         "Pulse"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d93",
+      "type": "cardio",
+      "steps": [
+       {
+        "id": "d89",
+        "k": "ex",
+        "ref": "jumprope"
+       },
+       {
+        "id": "d90",
+        "k": "ex",
+        "ref": "jacks"
+       },
+       {
+        "id": "d91",
+        "k": "ex",
+        "ref": "highknees"
+       },
+       {
+        "id": "d92",
+        "k": "ex",
+        "ref": "skaters"
+       }
+      ]
+     },
+     {
+      "id": "d116",
+      "type": "sculpt",
+      "steps": [
+       {
+        "id": "d115",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d94",
+          "k": "pose",
+          "ref": "chair"
+         },
+         {
+          "id": "d95",
+          "k": "build",
+          "parts": [
+           {
+            "ref": "narrowsquat",
+            "with": "frontraise",
+            "withAlt": "lateralraise"
+           },
+           {
+            "ref": "curtsy"
+           }
+          ]
+         },
+         {
+          "id": "d96",
+          "k": "pose",
+          "ref": "fold"
+         },
+         {
+          "id": "d97",
+          "k": "pose",
+          "ref": "halfway"
+         },
+         {
+          "id": "d98",
+          "k": "flow"
+         },
+         {
+          "id": "d99",
+          "k": "pose",
+          "ref": "3leg"
+         },
+         {
+          "id": "d100",
+          "k": "ex",
+          "ref": "obliquecrunch",
+          "mods": [
+           "Pulse"
+          ]
+         },
+         {
+          "id": "d101",
+          "k": "pose",
+          "ref": "lowlunge"
+         },
+         {
+          "id": "d102",
+          "k": "pose",
+          "ref": "crescent"
+         },
+         {
+          "id": "d103",
+          "k": "ex",
+          "ref": "9090pulse",
+          "with": "bicepcurl",
+          "withAlt": "hammercurl"
+         },
+         {
+          "id": "d104",
+          "k": "pose",
+          "ref": "crescentair"
+         },
+         {
+          "id": "d105",
+          "k": "build",
+          "parts": [
+           {
+            "ref": "narrowrow",
+            "alt": "widerow"
+           },
+           {
+            "ref": "tricepkick"
+           }
+          ]
+         },
+         {
+          "id": "d106",
+          "k": "pose",
+          "ref": "w2"
+         },
+         {
+          "id": "d107",
+          "k": "build",
+          "parts": [
+           {
+            "ref": "obliquedip"
+           },
+           {
+            "ref": "obliquetwist"
+           }
+          ]
+         },
+         {
+          "id": "d108",
+          "k": "pose",
+          "ref": "star"
+         },
+         {
+          "id": "d109",
+          "k": "pose",
+          "ref": "horse"
+         },
+         {
+          "id": "d110",
+          "k": "ex",
+          "ref": "sumosquat",
+          "mods": [
+           "Hold",
+           "Pulse"
+          ]
+         },
+         {
+          "id": "d111",
+          "k": "pose",
+          "ref": "star"
+         },
+         {
+          "id": "d112",
+          "k": "pose",
+          "ref": "w2"
+         },
+         {
+          "id": "d113",
+          "k": "pose",
+          "ref": "revwar"
+         },
+         {
+          "id": "d114",
+          "k": "flow"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d121",
+      "type": "sq2",
+      "steps": [
+       {
+        "id": "d117",
+        "k": "pose",
+        "ref": "chair"
+       },
+       {
+        "id": "d118",
+        "k": "ex",
+        "ref": "squatabd"
+       },
+       {
+        "id": "d119",
+        "k": "ex",
+        "ref": "squatheel"
+       },
+       {
+        "id": "d120",
+        "k": "ex",
+        "ref": "squattwist"
+       }
+      ]
+     },
+     {
+      "id": "d125",
+      "type": "gc",
+      "steps": [
+       {
+        "id": "d122",
+        "k": "pose",
+        "ref": "bridge"
+       },
+       {
+        "id": "d123",
+        "k": "build",
+        "parts": [
+         {
+          "ref": "hiplift",
+          "with": "chestpress"
+         },
+         {
+          "ref": "butterflybridge",
+          "with": "chestfly"
+         }
+        ]
+       },
+       {
+        "id": "d124",
+        "k": "ex",
+        "ref": "skullcrusher"
+       }
+      ]
+     },
+     {
+      "id": "d131",
+      "type": "core",
+      "steps": [
+       {
+        "id": "d126",
+        "k": "ex",
+        "ref": "crunch"
+       },
+       {
+        "id": "d127",
+        "k": "ex",
+        "ref": "deadbug"
+       },
+       {
+        "id": "d128",
+        "k": "ex",
+        "ref": "bicycle"
+       },
+       {
+        "id": "d129",
+        "k": "ex",
+        "ref": "leglower"
+       },
+       {
+        "id": "d130",
+        "k": "ex",
+        "ref": "hollowhold",
+        "mods": [
+         "Hold"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d137",
+      "type": "surr",
+      "steps": [
+       {
+        "id": "d132",
+        "k": "pose",
+        "ref": "fig4",
+        "note": "Add a twist"
+       },
+       {
+        "id": "d133",
+        "k": "pose",
+        "ref": "happybaby"
+       },
+       {
+        "id": "d134",
+        "k": "pose",
+        "ref": "supinetwist"
+       },
+       {
+        "id": "d135",
+        "k": "pose",
+        "ref": "savasana"
+       },
+       {
+        "id": "d136",
+        "k": "pose",
+        "ref": "easy"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "demo-core",
+   "data": {
+    "kind": "block",
+    "name": "Core",
+    "updatedAt": 1798000000100,
+    "blocks": [
+     {
+      "id": "d143",
+      "type": "core",
+      "steps": [
+       {
+        "id": "d138",
+        "k": "pose",
+        "ref": "supine"
+       },
+       {
+        "id": "d139",
+        "k": "ex",
+        "ref": "crunch"
+       },
+       {
+        "id": "d140",
+        "k": "ex",
+        "ref": "bicycle"
+       },
+       {
+        "id": "d141",
+        "k": "ex",
+        "ref": "cherrypicker"
+       },
+       {
+        "id": "d142",
+        "k": "ex",
+        "ref": "leglower"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-plank",
+   "data": {
+    "kind": "block",
+    "name": "Plank & Side Plank",
+    "updatedAt": 1798000000100,
+    "blocks": [
+     {
+      "id": "d151",
+      "type": "custom",
+      "steps": [
+       {
+        "id": "d144",
+        "k": "pose",
+        "ref": "plank"
+       },
+       {
+        "id": "d145",
+        "k": "ex",
+        "ref": "shouldertaps"
+       },
+       {
+        "id": "d146",
+        "k": "ex",
+        "ref": "mountainclimbers",
+        "mods": [
+         "Slow"
+        ]
+       },
+       {
+        "id": "d150",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d147",
+          "k": "pose",
+          "ref": "sideplank"
+         },
+         {
+          "id": "d148",
+          "k": "ex",
+          "ref": "needle-threads-vmp8"
+         },
+         {
+          "id": "d149",
+          "k": "ex",
+          "ref": "hiplift"
+         }
+        ]
+       }
+      ],
+      "focus": "core",
+      "name": "Plank & Side Plank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-sq2",
+   "data": {
+    "kind": "block",
+    "name": "Squats 2.0",
+    "updatedAt": 1798000000100,
+    "blocks": [
+     {
+      "id": "d156",
+      "type": "sq2",
+      "steps": [
+       {
+        "id": "d152",
+        "k": "pose",
+        "ref": "chair"
+       },
+       {
+        "id": "d155",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d153",
+          "k": "ex",
+          "ref": "squat",
+          "mods": [
+           "Hold"
+          ]
+         },
+         {
+          "id": "d154",
+          "k": "build",
+          "parts": [
+           {
+            "ref": "curtsy"
+           },
+           {
+            "ref": "calfraise"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-cardio",
+   "data": {
+    "kind": "block",
+    "name": "Cardio",
+    "updatedAt": 1798000000100,
+    "blocks": [
+     {
+      "id": "d162",
+      "type": "cardio",
+      "steps": [
+       {
+        "id": "d157",
+        "k": "pose",
+        "ref": "plank"
+       },
+       {
+        "id": "d158",
+        "k": "ex",
+        "ref": "planktoetaps"
+       },
+       {
+        "id": "d159",
+        "k": "ex",
+        "ref": "plankjacks"
+       },
+       {
+        "id": "d160",
+        "k": "ex",
+        "ref": "lowburpee"
+       },
+       {
+        "id": "d161",
+        "k": "ex",
+        "ref": "squatjump"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-glutes",
+   "data": {
+    "kind": "block",
+    "name": "Tabletop Glutes",
+    "updatedAt": 1798000000100,
+    "blocks": [
+     {
+      "id": "d168",
+      "type": "custom",
+      "steps": [
+       {
+        "id": "d163",
+        "k": "pose",
+        "ref": "tabletop"
+       },
+       {
+        "id": "d167",
+        "k": "sides",
+        "steps": [
+         {
+          "id": "d164",
+          "k": "ex",
+          "ref": "donkey-kicks-gaqo",
+          "mods": [
+           "Pulse"
+          ]
+         },
+         {
+          "id": "d165",
+          "k": "ex",
+          "ref": "fire-hydrants-ru7k",
+          "mods": [
+           "Pulse"
+          ]
+         },
+         {
+          "id": "d166",
+          "k": "pose",
+          "ref": "birddog"
+         }
+        ]
+       }
+      ],
+      "focus": "lower",
+      "name": "Tabletop Glutes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "demo-surr",
+   "data": {
+    "kind": "block",
+    "name": "Surrender",
+    "updatedAt": 1798000000100,
+    "blocks": [
+     {
+      "id": "d173",
+      "type": "surr",
+      "steps": [
+       {
+        "id": "d169",
+        "k": "pose",
+        "ref": "fig4"
+       },
+       {
+        "id": "d170",
+        "k": "pose",
+        "ref": "happybaby"
+       },
+       {
+        "id": "d171",
+        "k": "pose",
+        "ref": "supinetwist"
+       },
+       {
+        "id": "d172",
+        "k": "pose",
+        "ref": "savasana"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
