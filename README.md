@@ -4,6 +4,8 @@ A phone-first app for planning, teaching, and journaling yoga sculpt classes. It
 
 It installs to the Home Screen, works offline in the studio, and keeps each teacher's plans and journal private on their own device.
 
+**[Try the live demo →](https://the-emmax.github.io/sculpt-sequencer/)** Best on a phone. It starts with sample content, and anything you make stays in your browser.
+
 <p>
   <img src="docs/screenshots/1-classes.png" width="200" alt="Class plans list with a featured plan and a class template">
   <img src="docs/screenshots/3-side-by-side.png" width="200" alt="Sculpt series showing side 1 and side 2 variations side by side">
@@ -55,7 +57,7 @@ The app was first prototyped inside Claude as a shared artifact, then ported to 
 ## Run it locally
 
 ```bash
-git clone https://github.com/<your-username>/sculpt-sequencer.git
+git clone https://github.com/the-emmax/sculpt-sequencer.git
 cd sculpt-sequencer
 python3 -m http.server 8000
 ```
